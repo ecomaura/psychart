@@ -53,14 +53,22 @@ function psychart_default_links( $location ) {
 			),
 			function_exists( 'psychart_category_links' ) ? psychart_category_links() : array( __( 'Collections', 'psychart' ) => $shop )
 		),
-		'footer_help'    => array(
-			__( 'FAQ', 'psychart' )                 => home_url( '/faq/' ),
-			__( 'Shipping & Returns', 'psychart' )  => home_url( '/shipping-returns/' ),
-			__( 'Contact Us', 'psychart' )          => home_url( '/contact/' ),
-		),
-		'footer_company' => array(
-			__( 'About', 'psychart' ) => home_url( '/about/' ),
-		),
+		'footer_help'    => array_filter( array(
+			__( 'Track Your Order', 'psychart' )      => function_exists( 'wc_get_account_endpoint_url' ) ? wc_get_account_endpoint_url( 'orders' ) : $acct,
+			__( 'Shipping & Delivery', 'psychart' )   => home_url( '/shipping-returns/' ),
+			__( 'Returns & Exchanges', 'psychart' )   => home_url( '/shipping-returns/#returns' ),
+			__( 'Size Guide', 'psychart' )            => function_exists( 'psychart_published_page_url' ) ? psychart_published_page_url( 'size-guide' ) : '',
+			__( 'FAQs', 'psychart' )                  => home_url( '/faq/' ),
+			__( 'Contact Us', 'psychart' )            => home_url( '/contact/' ),
+		) ),
+		'footer_company' => array_filter( array(
+			__( 'About Us', 'psychart' )          => home_url( '/about/' ),
+			__( 'Our Story', 'psychart' )         => home_url( '/about/#story' ),
+			__( 'Privacy Policy', 'psychart' )    => function_exists( 'get_privacy_policy_url' ) ? get_privacy_policy_url() : '',
+			__( 'Refund Policy', 'psychart' )     => function_exists( 'psychart_published_page_url' ) ? psychart_published_page_url( 'refund-policy' ) : '',
+			__( 'Shipping Policy', 'psychart' )   => function_exists( 'psychart_published_page_url' ) ? psychart_published_page_url( 'shipping-policy' ) : '',
+			__( 'Terms & Conditions', 'psychart' ) => function_exists( 'psychart_published_page_url' ) ? psychart_published_page_url( 'terms-conditions' ) : '',
+		) ),
 	);
 	return isset( $defaults[ $location ] ) ? $defaults[ $location ] : array();
 }

@@ -24,7 +24,7 @@ function psychart_has_editor_content() {
 
 function psychart_about_defaults() {
 	return array(
-		'intro'        => __( 'White space. Dark intent. PSYCHART.CO is a minimal streetwear label for people who dress like identity is part of the art.', 'psychart' ),
+		'intro'        => __( "PSΨCHART.CO is an independent, design-driven premium streetwear label, founded in 2026, mixing street, punk, biker, skate and vintage influences into pieces that stand out from the usual everyday shit. We're all about original designs, carefully picked fabrics and garments with a little extra character.", 'psychart' ),
 		'phil_title'   => __( 'Philosophy', 'psychart' ),
 		'phil_text'    => __( "We design fewer pieces and make them better. Every cut is drawn to sit quietly on the body and say more than a logo ever could. Clothes are a way to edit yourself, not announce yourself.", 'psychart' ),
 		'sust_title'   => __( 'Sustainability', 'psychart' ),
@@ -173,6 +173,103 @@ add_action( 'after_switch_theme', function () {
 		) );
 	}
 	update_option( 'psychart_pages_created', 1 );
+} );
+
+/* ------------------------------------------------- Brand story content */
+
+/** Copy for the extra About-page sections. Filterable so it can be changed without editing templates. */
+function psychart_brand_content() {
+	$c = array(
+		'founder'  => array(
+			'label'  => __( "The founder's note", 'psychart' ),
+			'title'  => __( "This is my world. You're invited.", 'psychart' ),
+			'text'   => array(
+				__( 'I started PSΨCHART.CO because I wanted to create clothes I\'d genuinely want to keep in my own wardrobe.', 'psychart' ),
+				__( "I wasn't interested in making another clothing label just to sell more clothes. I wanted to build a creative world, give garments a soul and bring together people whose taste and personalities resonate with mine.", 'psychart' ),
+				__( "And honestly, I don't expect everyone to understand it.", 'psychart' ),
+				__( 'Your first order is your entry ticket. Step into the world your alter ego desires.', 'psychart' ),
+			),
+			'sign'   => __( 'Devanithi Nepheg', 'psychart' ),
+			'role'   => __( 'Founder, PSΨCHART.CO', 'psychart' ),
+		),
+		'beliefs'  => array(
+			'label' => __( 'What we believe in', 'psychart' ),
+			'items' => array(
+				array( __( 'Be your own damn self', 'psychart' ), __( "Your style, your identity. Don't dress like everybody else just because it's trending.", 'psychart' ) ),
+				array( __( 'Handmade, not cookie-cutter', 'psychart' ), __( 'Distressing, fading, studs and random creative interventions. We like getting our hands dirty.', 'psychart' ) ),
+				array( __( 'No two pieces are exactly alike', 'psychart' ), __( 'Same collection, different character. Handmade treatments mean each piece ≠ every other piece.', 'psychart' ) ),
+				array( __( 'Quality matters. Period.', 'psychart' ), __( 'Good fabrics, proper construction and details that actually make a difference. No shortcuts.', 'psychart' ) ),
+				array( __( "Premium doesn't have to cost a fortune", 'psychart' ), __( "We're here to make original, design-driven streetwear attainable without killing your wallet.", 'psychart' ) ),
+			),
+		),
+		'process'  => array(
+			'label'  => __( 'The process behind the piece', 'psychart' ),
+			'title'  => __( "We don't just make it. We get our hands on it.", 'psychart' ),
+			'text'   => __( "From fabric hunting and garment development to distressing, fading, stud placement and all the little experiments in between \xe2\x80\x94 there's a whole lot goin' on before a piece makes it to your wardrobe.", 'psychart' ),
+			'teaser' => __( 'Wanna see how the magic happens?', 'psychart' ),
+			'follow' => __( 'Follow the madness on Instagram. Get a behind-the-scenes look at our experiments, creative process, occasional fails and everything that goes into every drop.', 'psychart' ),
+			'ig'     => array(
+				array( '@psychart_fam', 'https://www.instagram.com/psychart_fam/', __( 'Instagram', 'psychart' ) ),
+				array( '@psychart.co', 'https://www.instagram.com/psychart.co/', __( 'Official page', 'psychart' ) ),
+			),
+		),
+		'confidence' => array(
+			'label' => __( 'Shop with confidence', 'psychart' ),
+			'title' => __( 'No unnecessary drama.', 'psychart' ),
+			'text'  => __( 'Just shop, enjoy and wear your shit.', 'psychart' ),
+			'items' => array(
+				array( __( '7-day returns', 'psychart' ), __( 'No questions asked.', 'psychart' ) ),
+				array( __( 'Secure payments', 'psychart' ), __( 'Your checkout is safe with us.', 'psychart' ) ),
+				array( __( 'Quality checked', 'psychart' ), __( 'Every order gets checked before dispatch.', 'psychart' ) ),
+				array( __( 'Limited-batch drops', 'psychart' ), __( 'Small batches, distinctive pieces.', 'psychart' ) ),
+				array( __( "We've got your back", 'psychart' ), __( "Need help? We're just an email away.", 'psychart' ) ),
+			),
+			'email' => 'support@psychart.co',
+		),
+	);
+	return apply_filters( 'psychart_brand_content', $c );
+}
+
+/** Support email shown in the About page and footer. */
+function psychart_support_email() {
+	return apply_filters( 'psychart_support_email', 'support@psychart.co' );
+}
+
+/**
+ * Footer default links to a page, but only once that page exists and is published,
+ * so a fresh install never shows a link that 404s.
+ */
+function psychart_published_page_url( $slug ) {
+	$page = get_page_by_path( $slug );
+	return ( $page && 'publish' === $page->post_status ) ? get_permalink( $page ) : '';
+}
+
+/**
+ * One-time upgrade (v1.3.0): create the policy pages the new footer refers to as DRAFTS,
+ * so the owner can add the policy text and publish. Existing pages are never touched.
+ */
+add_action( 'admin_init', function () {
+	if ( get_option( 'psychart_pages_v130' ) ) {
+		return;
+	}
+	$pages = array(
+		'refund-policy'    => __( 'Refund Policy', 'psychart' ),
+		'shipping-policy'  => __( 'Shipping Policy', 'psychart' ),
+		'terms-conditions' => __( 'Terms & Conditions', 'psychart' ),
+		'size-guide'       => __( 'Size Guide', 'psychart' ),
+	);
+	foreach ( $pages as $slug => $title ) {
+		if ( get_page_by_path( $slug ) ) {
+			continue;
+		}
+		wp_insert_post( array(
+			'post_type'   => 'page',
+			'post_status' => 'draft',
+			'post_name'   => $slug,
+			'post_title'  => $title,
+		) );
+	}
+	update_option( 'psychart_pages_v130', 1 );
 } );
 
 /* ------------------------------------------------------ WooCommerce bits */

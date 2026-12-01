@@ -554,3 +554,35 @@ body.admin-bar .psy-search{top:32px}
 .psy-picks__img img{width:100%;height:100%;object-fit:cover}
 .psy-picks__name{display:block;margin-top:8px;font-size:13px}
 @media (max-width:520px){.psy-picks__list{grid-template-columns:repeat(2,1fr)}.psy-picks__list li:nth-child(3){display:none}}
+
+/* Brand story (v1.3.0) */
+.psy-psi{font-family:"Times New Roman",Georgia,serif;font-weight:700}
+.psy-footer__alter{margin-top:10px;font-size:10px!important;letter-spacing:.22em;text-transform:uppercase;color:var(--psy-ink)!important}
+.psy-footer__contact{display:flex;flex-wrap:wrap;gap:8px 24px;margin:32px 0 0;font-size:13px}
+.psy-footer__contact a{color:var(--psy-text-2);text-decoration:none}
+.psy-footer__contact a:hover{color:var(--psy-ink)}
+@media (min-width:900px){.psy-footer__contact{grid-column:1/-1}}
+.psy-story,.psy-beliefs,.psy-process,.psy-confidence{margin-top:56px;padding-top:32px;border-top:1px solid var(--psy-line)}
+.psy-story__text p,.psy-process p,.psy-confidence>p{color:var(--psy-text-2);max-width:56ch;margin-bottom:14px}
+.psy-story__sign{display:grid;gap:4px;margin-top:22px}
+.psy-story__sign span:first-child{color:var(--psy-ink);font-weight:500}
+.psy-beliefs__list{display:grid;margin-top:18px;border:1px solid var(--psy-line);background:var(--psy-surface)}
+.psy-beliefs__list li{padding:20px 18px 22px;border-bottom:1px solid var(--psy-line)}
+.psy-beliefs__list li:last-child{border-bottom:0}
+.psy-beliefs__h{font-size:clamp(26px,6vw,36px);margin-bottom:8px}
+.psy-beliefs__list p{color:var(--psy-text-2);font-size:14px;max-width:44ch}
+.psy-process__teaser{margin-top:20px}
+.psy-process__ig{display:grid;gap:8px;margin-top:6px}
+.psy-process__ig a,.psy-confidence__mail a{color:var(--psy-ink)}
+.psy-confidence__list{display:grid;margin:22px 0;border:1px solid var(--psy-line);background:var(--psy-surface)}
+.psy-confidence__list li{display:grid;gap:4px;padding:16px 18px;border-bottom:1px solid var(--psy-line);font-size:14px;color:var(--psy-text-2)}
+.psy-confidence__list li:last-child{border-bottom:0}
+@media (min-width:900px){
+  .psy-beliefs__list{grid-template-columns:repeat(3,1fr)}
+  .psy-beliefs__list li{border-right:1px solid var(--psy-line)}
+  .psy-beliefs__list li:nth-child(3n){border-right:0}
+  .psy-beliefs__list li:nth-child(n+4){border-bottom:0}
+  .psy-confidence__list{grid-template-columns:repeat(5,1fr)}
+  .psy-confidence__list li{border-bottom:0;border-right:1px solid var(--psy-line)}
+  .psy-confidence__list li:last-child{border-right:0}
+}

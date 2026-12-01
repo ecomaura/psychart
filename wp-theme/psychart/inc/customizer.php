@@ -62,7 +62,7 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp_customize 
 	}
 
 	$wp_customize->add_setting( 'psychart_footer_tagline', array(
-		'default'           => __( 'Minimal streetwear for those who dress like identity is part of the art.', 'psychart' ),
+		'default'           => __( 'For the emotionally chaotic and creatively awake.', 'psychart' ),
 		'sanitize_callback' => 'sanitize_text_field',
 	) );
 	$wp_customize->add_control( 'psychart_footer_tagline', array(
