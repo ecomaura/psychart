@@ -284,12 +284,6 @@ html[data-theme="dark"] .psy-wm--dark{display:block}
 .psy-story__title a{text-decoration:none}
 .psy-story__desc{color:var(--psy-text-2);font-size:14px;max-width:40ch}
 
-.psy-manifesto{padding:72px 0 56px}
-.psy-manifesto__title{font-size:clamp(52px,15vw,110px);margin-top:12px}
-.psy-manifesto__list{margin-top:36px;border-top:1px solid var(--psy-line)}
-.psy-manifesto__list li{padding:22px 0;border-bottom:1px solid var(--psy-line)}
-.psy-manifesto__list h3{font-size:30px;margin-bottom:8px}
-.psy-manifesto__list p{color:var(--psy-text-2);font-size:14px;max-width:46ch}
 
 @media (min-width:900px){
   .psy-home-top{display:grid;grid-template-columns:1.05fr 1fr;align-items:start}
@@ -300,9 +294,6 @@ html[data-theme="dark"] .psy-wm--dark{display:block}
   .psy-alter__btns{grid-template-columns:repeat(2,minmax(0,220px))}
   .psy-uniform{padding-top:112px}
   .psy-stories{grid-template-columns:repeat(3,1fr);gap:24px}
-  .psy-manifesto{padding:112px 0 96px}
-  .psy-manifesto__grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-  .psy-manifesto__list{margin-top:0}
 }
 
 /* ===== Phase 3: Shop, cards, filters ===== */

@@ -43,13 +43,6 @@ function psychart_home_fields() {
 				'uni_copy'    => array( 'textarea', __( 'Intro text', 'psychart' ), __( 'Built around your latest denim visual, this homepage edit now feels lighter, sharper, and more fashion-led.', 'psychart' ) ),
 			),
 		),
-		'psy_home_manifesto' => array(
-			'title'  => __( 'Manifesto', 'psychart' ),
-			'fields' => array(
-				'man_eyebrow' => array( 'text', __( 'Small label', 'psychart' ), __( 'Brand manifesto', 'psychart' ) ),
-				'man_title'   => array( 'textarea', __( 'Headline (new line = line break)', 'psychart' ), "White space.\nDark intent." ),
-			),
-		),
 	);
 
 	$story = array(
@@ -65,16 +58,6 @@ function psychart_home_fields() {
 		$f['psy_home_uniform']['fields'][ "story_{$i}_desc" ]    = array( 'textarea', sprintf( __( 'Card %d: description', 'psychart' ), $i ), $d[2] );
 	}
 
-	$man = array(
-		1 => array( __( 'Premium', 'psychart' ), __( 'Refined materials and cleaner construction keep the pieces elevated rather than loud.', 'psychart' ) ),
-		2 => array( __( 'Minimal', 'psychart' ), __( 'Every screen is stripped back so the silhouette and brand tone stay front and center.', 'psychart' ) ),
-		3 => array( __( 'Elegant', 'psychart' ), __( 'Sharp typography, generous white space, and editorial framing create a polished storefront feel.', 'psychart' ) ),
-		4 => array( __( 'Streetwear', 'psychart' ), __( 'The attitude still lands through product, contrast, and the alter ego story behind each drop.', 'psychart' ) ),
-	);
-	foreach ( $man as $i => $d ) {
-		$f['psy_home_manifesto']['fields'][ "man_{$i}_title" ] = array( 'text', sprintf( __( 'Point %d: title', 'psychart' ), $i ), $d[0] );
-		$f['psy_home_manifesto']['fields'][ "man_{$i}_desc" ]  = array( 'textarea', sprintf( __( 'Point %d: text', 'psychart' ), $i ), $d[1] );
-	}
 	return $f;
 }
 

@@ -4,7 +4,7 @@ Static checks already done on the code: PHP lint on every file, JS syntax, CSS b
 Items below need a browser and a live store.
 
 ## Core flows
-- [ ] Home loads; hero, tagline card, values, 3 story cards, manifesto, Get Access all render; story cards link to products.
+- [ ] Home loads; hero, tagline card, values, 3 story cards, Get Access all render; story cards link to products.
 - [ ] Menu drawer, search overlay (live results, empty state), bag drawer (empty state, add, +/-, remove, subtotal).
 - [ ] Shop: Filters drawer, each Sort option, category filter, empty state, pagination.
 - [ ] Product page: pick colour, pick size, Find my size advisor (3 steps), result selects the size, Add to bag opens the drawer.

@@ -56,19 +56,4 @@ $about = home_url( '/about/' );
 	</div>
 </section>
 
-<section class="psy-manifesto">
-	<div class="psy-container psy-manifesto__grid">
-		<header>
-			<p class="psy-label"><?php echo esc_html( psychart_mod( 'man_eyebrow' ) ); ?></p>
-			<h2 class="psy-display psy-manifesto__title"><?php echo psychart_mod_lines( 'man_title' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h2>
-		</header>
-		<ul class="psy-manifesto__list">
-			<li><h3 class="psy-display"><?php echo esc_html( psychart_mod( 'man_1_title' ) ); ?></h3><p><?php echo esc_html( psychart_mod( 'man_1_desc' ) ); ?></p></li>
-			<li><h3 class="psy-display"><?php echo esc_html( psychart_mod( 'man_2_title' ) ); ?></h3><p><?php echo esc_html( psychart_mod( 'man_2_desc' ) ); ?></p></li>
-			<li><h3 class="psy-display"><?php echo esc_html( psychart_mod( 'man_3_title' ) ); ?></h3><p><?php echo esc_html( psychart_mod( 'man_3_desc' ) ); ?></p></li>
-			<li><h3 class="psy-display"><?php echo esc_html( psychart_mod( 'man_4_title' ) ); ?></h3><p><?php echo esc_html( psychart_mod( 'man_4_desc' ) ); ?></p></li>
-		</ul>
-	</div>
-</section>
-
 <?php get_footer(); ?>

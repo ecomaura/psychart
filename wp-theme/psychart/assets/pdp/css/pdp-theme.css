@@ -7,16 +7,12 @@
 /* The static page set these on <body>; here they apply to the page and the advisor drawer only. */
 .psy-pdp{background:var(--bg);min-height:60vh}
 .psy-pdp,.adv{color:var(--ink);font:400 15px/1.5 var(--text)}
-.psy-pdp button,.adv button{font:inherit;color:inherit;cursor:pointer}
+:where(.psy-pdp,.adv) button{font:inherit;color:inherit;cursor:pointer}
 
 /* Price markup from WooCommerce */
 .price del{color:var(--muted);margin-right:6px}
 .price ins{text-decoration:none}
 .price .screen-reader-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-/* Add to bag: text colour must beat `.psy-pdp button{color:inherit}` or it matches the background */
-.psy-pdp button.add,.psy-pdp button.add:hover,.psy-pdp button.add:focus,.psy-pdp button.add:disabled,.psy-pdp button.add.is-soldout{color:var(--on-ink,#fff)!important;-webkit-text-fill-color:var(--on-ink,#fff)}
-.psy-pdp button.add{font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 
 /* Add to bag busy / sold out */
 .add:disabled{opacity:.55;cursor:progress}
