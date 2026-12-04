@@ -48,9 +48,6 @@ html[data-theme="dark"] .psy-input::placeholder{color:var(--psy-faint)}
 .psy-theme-anim body,.psy-theme-anim .psy-header,.psy-theme-anim .psy-footer{transition:background-color .25s,color .25s,border-color .25s}
 
 /* Theme toggle + brand mark */
-.psy-theme-toggle .psy-icon--moon{display:none}
-html[data-theme="dark"] .psy-theme-toggle .psy-icon--sun{display:none}
-html[data-theme="dark"] .psy-theme-toggle .psy-icon--moon{display:block}
 .psy-wordmark{display:flex;align-items:center;gap:10px}
 .psy-brandmark{width:34px;height:34px;flex:none}
 @media (min-width:900px){.psy-brandmark{width:40px;height:40px}}
@@ -113,6 +110,26 @@ h1,h2,h3,h4,p{margin:0}
 .psy-drawer__title .psy-bag-count{font-size:inherit;font-weight:inherit}
 .psy-header__bag .psy-bag-count{position:absolute;top:6px;right:3px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--psy-ink);color:var(--psy-on-ink);display:grid;place-items:center;font-size:9px;line-height:1}
 .psy-header__bag .psy-bag-count[data-count="0"]{display:none}
+
+/* Account dropdown (profile, rate us, dark theme switch, home) */
+.psy-acct{position:relative}
+.psy-acct__menu{position:absolute;top:calc(100% + 4px);right:6px;width:min(300px,calc(100vw - 24px));background:var(--psy-surface);border:1px solid var(--psy-line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.18);z-index:80;overflow:hidden}
+.psy-acct__menu[hidden]{display:none}
+.psy-acct__who{display:flex;align-items:center;gap:14px;padding:16px;text-decoration:none;border-bottom:1px solid var(--psy-line)}
+.psy-acct__avatar{flex:none;display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--psy-ink);border-radius:50%;font-weight:700;font-size:15px;letter-spacing:.02em}
+.psy-acct__avatar .psy-icon{width:22px;height:22px}
+.psy-acct__id{min-width:0;display:flex;flex-direction:column;gap:2px}
+.psy-acct__id strong{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psy-acct__id small{font-size:12px;color:var(--psy-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psy-acct__list{list-style:none;margin:0;padding:4px 0}
+.psy-acct__item{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 16px;font-size:14px;text-decoration:none;color:var(--psy-ink)}
+a.psy-acct__item:hover,a.psy-acct__item:focus-visible{background:var(--psy-card)}
+.psy-acct__item--row span{flex:1}
+.psy-switch{position:relative;flex:none;width:44px;height:26px;padding:0;border:0;border-radius:13px;background:var(--psy-line);transition:background-color .2s}
+.psy-switch__knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--psy-surface);box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s var(--psy-ease)}
+.psy-switch[aria-checked="true"]{background:var(--psy-ink)}
+.psy-switch[aria-checked="true"] .psy-switch__knob{transform:translateX(18px);background:var(--psy-on-ink)}
+.psy-switch:focus-visible,.psy-acct__btn:focus-visible{outline:2px solid var(--psy-ink);outline-offset:2px}
 
 /* Scrim + drawers */
 .psy-scrim{position:fixed;inset:0;z-index:60;background:var(--psy-scrim);opacity:0;transition:opacity .3s var(--psy-ease)}

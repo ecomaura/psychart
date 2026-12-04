@@ -113,6 +113,10 @@ function psychart_icon( $name ) {
 		'minus'  => '<path d="M5 12h14"/>',
 		'sun'    => '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
 		'moon'   => '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/>',
+		'user'   => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.2c1.2-2.2 3.2-3.2 5.8-3.2s4.6 1 5.8 3.2"/>',
+		'star'   => '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L12 3.5Z"/>',
+		'home'   => '<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5M10 20v-5h4v5"/>',
+		'contrast' => '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/>',
 	);
 	if ( ! isset( $p[ $name ] ) ) {
 		return '';
@@ -125,4 +129,20 @@ function psychart_brandmark() {
 	$base = PSYCHART_URI . '/assets/img/brand/';
 	return '<img class="psy-brandmark psy-brandmark--light" src="' . esc_url( $base . 'emblem-light.png' ) . '" width="40" height="40" alt="" decoding="async">'
 		. '<img class="psy-brandmark psy-brandmark--dark" src="' . esc_url( $base . 'emblem-dark.png' ) . '" width="40" height="40" alt="" decoding="async">';
+}
+
+/** Two-letter initials for the account avatar. */
+function psychart_initials( $name ) {
+	$parts = preg_split( '/\s+/', trim( (string) $name ) );
+	$out   = '';
+	foreach ( array_slice( array_filter( $parts ), 0, 2 ) as $w ) {
+		$out .= function_exists( 'mb_substr' ) ? mb_substr( $w, 0, 1 ) : substr( $w, 0, 1 );
+	}
+	return function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $out ) : strtoupper( $out );
+}
+
+/** Where "Rate Us" goes: Customizer > Header > Rate Us link, else the Contact page. */
+function psychart_rate_url() {
+	$u = get_theme_mod( 'psychart_rate_url', '' );
+	return $u ? $u : home_url( '/contact/' );
 }

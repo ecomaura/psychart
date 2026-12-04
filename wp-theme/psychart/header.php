@@ -27,9 +27,6 @@
 		</a>
 
 		<div class="psy-header__actions">
-			<button type="button" class="psy-iconbtn psy-theme-toggle" data-psy-theme-toggle aria-pressed="false" aria-label="<?php esc_attr_e( 'Dark theme', 'psychart' ); ?>" title="<?php esc_attr_e( 'Switch theme', 'psychart' ); ?>">
-				<?php echo psychart_icon( 'sun' ) . psychart_icon( 'moon' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-			</button>
 			<button type="button" class="psy-iconbtn" data-psy-open="search" aria-label="<?php esc_attr_e( 'Search', 'psychart' ); ?>" aria-controls="psy-search" aria-expanded="false">
 				<?php echo psychart_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			</button>
@@ -37,6 +34,40 @@
 				<?php echo psychart_icon( 'bag' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<span class="psy-bag-count" data-count="<?php echo esc_attr( psychart_cart_count() ); ?>"><?php echo esc_html( psychart_cart_count() ); ?></span>
 			</button>
+
+			<?php
+			$psy_user = is_user_logged_in() ? wp_get_current_user() : null;
+			$psy_acct = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : home_url( '/my-account/' );
+			?>
+			<div class="psy-acct" data-psy-acct>
+				<button type="button" class="psy-iconbtn psy-acct__btn" data-psy-acct-btn aria-haspopup="true" aria-expanded="false" aria-controls="psy-acct-menu" aria-label="<?php esc_attr_e( 'Account menu', 'psychart' ); ?>">
+					<?php echo psychart_icon( 'user' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				</button>
+				<div class="psy-acct__menu" id="psy-acct-menu" hidden>
+					<?php if ( $psy_user ) : ?>
+					<a class="psy-acct__who" href="<?php echo esc_url( $psy_acct ); ?>">
+						<span class="psy-acct__avatar" aria-hidden="true"><?php echo esc_html( psychart_initials( $psy_user->display_name ) ); ?></span>
+						<span class="psy-acct__id"><strong><?php echo esc_html( $psy_user->display_name ); ?></strong><small><?php echo esc_html( $psy_user->user_email ); ?></small></span>
+					</a>
+					<?php else : ?>
+					<a class="psy-acct__who" href="<?php echo esc_url( $psy_acct ); ?>">
+						<span class="psy-acct__avatar" aria-hidden="true"><?php echo psychart_icon( 'user' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+						<span class="psy-acct__id"><strong><?php esc_html_e( 'Welcome', 'psychart' ); ?></strong><small><?php esc_html_e( 'Sign in or create an account', 'psychart' ); ?></small></span>
+					</a>
+					<?php endif; ?>
+					<ul class="psy-acct__list">
+						<li><a class="psy-acct__item" href="<?php echo esc_url( psychart_rate_url() ); ?>"><?php echo psychart_icon( 'star' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Rate Us', 'psychart' ); ?></span></a></li>
+						<li>
+							<div class="psy-acct__item psy-acct__item--row">
+								<?php echo psychart_icon( 'contrast' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+								<span id="psy-theme-label"><?php esc_html_e( 'Dark Colour Theme', 'psychart' ); ?></span>
+								<button type="button" class="psy-switch" role="switch" aria-checked="false" aria-labelledby="psy-theme-label" data-psy-theme-toggle><span class="psy-switch__knob"></span></button>
+							</div>
+						</li>
+						<li><a class="psy-acct__item" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo psychart_icon( 'home' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Home Page', 'psychart' ); ?></span></a></li>
+					</ul>
+				</div>
+			</div>
 		</div>
 	</div>
 </header>

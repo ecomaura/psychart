@@ -76,6 +76,7 @@
     var dark = currentTheme() === 'dark';
     var i18n = C.i18n || {};
     themeBtns.forEach(function (b) {
+      if (b.getAttribute('role') === 'switch') { b.setAttribute('aria-checked', dark ? 'true' : 'false'); return; }
       b.setAttribute('aria-pressed', dark ? 'true' : 'false');
       b.setAttribute('aria-label', dark ? (i18n.darkOn || 'Switch to light theme') : (i18n.darkOff || 'Switch to dark theme'));
     });
@@ -102,6 +103,26 @@
       if (saved !== 'light' && saved !== 'dark') setTheme(e.matches ? 'dark' : 'light', false);
     };
     if (mq.addEventListener) mq.addEventListener('change', onSys); else if (mq.addListener) mq.addListener(onSys);
+  }
+
+  /* ---------- account dropdown ---------- */
+  var acct = $('[data-psy-acct]');
+  if (acct) {
+    var acctBtn = $('[data-psy-acct-btn]', acct), acctMenu = $('.psy-acct__menu', acct);
+    var acctOpen = function () { return !acctMenu.hidden; };
+    var setAcct = function (on, refocus) {
+      acctMenu.hidden = !on;
+      acctBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (!on && refocus) acctBtn.focus({ preventScroll: true });
+    };
+    acctBtn.addEventListener('click', function () { setAcct(!acctOpen()); });
+    document.addEventListener('click', function (e) { if (acctOpen() && !acct.contains(e.target)) setAcct(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && acctOpen()) { setAcct(false, true); }
+    });
+    acct.addEventListener('focusout', function (e) {
+      if (acctOpen() && e.relatedTarget && !acct.contains(e.relatedTarget)) setAcct(false);
+    });
   }
 
   /* ---------- bag ---------- */

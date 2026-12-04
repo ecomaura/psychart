@@ -70,4 +70,15 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp_customize 
 		'section' => 'title_tagline',
 		'type'    => 'text',
 	) );
+
+	$wp_customize->add_setting( 'psychart_rate_url', array(
+		'default'           => '',
+		'sanitize_callback' => 'esc_url_raw',
+	) );
+	$wp_customize->add_control( 'psychart_rate_url', array(
+		'label'       => __( 'Rate Us link (account menu)', 'psychart' ),
+		'description' => __( 'e.g. your Google review or Trustpilot page. Empty = Contact page.', 'psychart' ),
+		'section'     => 'title_tagline',
+		'type'        => 'url',
+	) );
 } );
