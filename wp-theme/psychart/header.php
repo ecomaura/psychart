@@ -39,7 +39,7 @@
 			$psy_acct = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : home_url( '/my-account/' );
 			?>
 			<div class="psy-acct" data-psy-acct>
-				<button type="button" class="psy-iconbtn psy-acct__btn" data-psy-acct-btn aria-haspopup="true" aria-expanded="false" aria-controls="psy-acct-menu" aria-label="<?php esc_attr_e( 'Account menu', 'psychart' ); ?>">
+				<button type="button" class="psy-iconbtn psy-acct__btn" data-psy-acct-btn<?php echo $psy_user ? '' : ' data-psy-auth-open'; ?> aria-haspopup="<?php echo $psy_user ? 'true' : 'dialog'; ?>" aria-expanded="false" aria-controls="<?php echo $psy_user ? 'psy-acct-menu' : 'psy-auth'; ?>" aria-label="<?php esc_attr_e( 'Account menu', 'psychart' ); ?>">
 					<?php echo psychart_icon( 'user' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				</button>
 				<div class="psy-acct__menu" id="psy-acct-menu" hidden>

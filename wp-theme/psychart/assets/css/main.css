@@ -640,3 +640,28 @@ body.admin-bar .psy-search{top:32px}
 
 .psy-bag__foot--empty{padding:0;border-top:0;margin-top:auto}
 .psy-bag__foot--empty .psy-ticker{margin:0}
+
+/* ===== Sign in / sign up popup (v1.6.0) ===== */
+.psy-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;overflow-y:auto}
+.psy-modal[hidden]{display:none}
+.psy-modal__backdrop{position:fixed;inset:0;background:var(--psy-scrim);opacity:0;transition:opacity .2s var(--psy-ease)}
+.psy-modal__card{position:relative;width:min(420px,100%);margin:auto;background:var(--psy-surface);color:var(--psy-ink);border:1px solid var(--psy-line);border-radius:10px;box-shadow:0 24px 64px rgba(0,0,0,.28);padding:28px 24px 8px;opacity:0;transform:translateY(10px);transition:opacity .2s var(--psy-ease),transform .2s var(--psy-ease)}
+.psy-modal.is-open .psy-modal__backdrop{opacity:1}
+.psy-modal.is-open .psy-modal__card{opacity:1;transform:none}
+.psy-modal__close{position:absolute;top:8px;right:8px}
+.psy-modal__title{font-size:40px;margin:0 0 18px}
+.psy-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--psy-line);margin-bottom:22px}
+.psy-tabs__tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:46px;font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--psy-mute);cursor:pointer}
+.psy-tabs__tab:hover{color:var(--psy-ink)}
+.psy-tabs__tab.is-active{color:var(--psy-ink);font-weight:700;border-bottom-color:var(--psy-ink)}
+.psy-modal__pane[hidden]{display:none}
+.psy-modal__msg{min-height:20px;margin:0 0 12px;font-size:13px;color:var(--psy-mute)}
+.psy-modal__msg.is-error{color:var(--psy-error)}
+.psy-modal__hint{font-size:12px;color:var(--psy-mute)}
+.psy-modal__hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.psy-modal__pane .psy-btn:disabled{opacity:.6;cursor:progress}
+.psy-modal__foot{margin:24px -24px 0;border-top:1px solid var(--psy-line);padding:4px 0}
+.psy-modal__link{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 24px;font-size:14px;text-decoration:none;color:var(--psy-ink)}
+.psy-modal__link span{flex:1}
+a.psy-modal__link:hover,a.psy-modal__link:focus-visible{background:var(--psy-card)}
+@media (prefers-reduced-motion:reduce){.psy-modal__backdrop,.psy-modal__card{transition:none}}
