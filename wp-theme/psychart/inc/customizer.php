@@ -89,7 +89,7 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp_customize 
 	) );
 	$wp_customize->add_control( 'psychart_bag_messages', array(
 		'label'       => __( 'Rotating messages above the subtotal', 'psychart' ),
-		'description' => __( 'One message per line. Leave empty to hide the bar.', 'psychart' ),
+		'description' => __( 'One message per line. Empty = the default messages.', 'psychart' ),
 		'section'     => 'psychart_bag',
 		'type'        => 'textarea',
 	) );

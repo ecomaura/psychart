@@ -155,3 +155,34 @@ function psychart_wordmark_img( $class = '' ) {
 	return '<img class="psy-wm psy-wm--light ' . esc_attr( $class ) . '" src="' . esc_url( $base . 'wordmark-light.png' ) . '" width="900" height="163" alt="' . $alt . '" decoding="async">'
 		. '<img class="psy-wm psy-wm--dark ' . esc_attr( $class ) . '" src="' . esc_url( $base . 'wordmark-dark.png' ) . '" width="900" height="188" alt="" aria-hidden="true" decoding="async">';
 }
+
+/**
+ * Side-menu items, fixed to the brand design (not tied to Appearance > Menus or the category list).
+ * Label => [ category slug or '' , fallback URL ]. Filter: psychart_menu_items.
+ */
+function psychart_menu_items() {
+	$shop = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+	$cats = array(
+		__( 'One of One', 'psychart' )  => 'one-of-one',
+		__( 'T-Shirts', 'psychart' )    => 't-shirts',
+		__( 'Shirts', 'psychart' )      => 'shirts',
+		__( 'Bottoms', 'psychart' )     => 'bottoms',
+		__( 'Outerwear', 'psychart' )   => 'outerwear',
+		__( 'Accessories', 'psychart' ) => 'accessories',
+		__( 'Sets', 'psychart' )        => 'sets',
+	);
+	$items = array(
+		__( 'Shop All', 'psychart' )     => $shop,
+		__( 'New Arrivals', 'psychart' ) => add_query_arg( 'orderby', 'date', $shop ),
+	);
+	foreach ( $cats as $label => $slug ) {
+		$url  = '';
+		$term = taxonomy_exists( 'product_cat' ) ? get_term_by( 'slug', $slug, 'product_cat' ) : false;
+		if ( $term ) {
+			$link = get_term_link( $term );
+			$url  = is_wp_error( $link ) ? '' : $link;
+		}
+		$items[ $label ] = $url ? $url : home_url( '/product-category/' . $slug . '/' );
+	}
+	return apply_filters( 'psychart_menu_items', $items );
+}

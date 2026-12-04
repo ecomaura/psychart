@@ -24,6 +24,9 @@ function psychart_cart_count() {
 function psychart_bag_messages() {
 	$default = "Enjoy free shipping above ₹1,499 | ₹60 extra on COD orders\n14-day returns | No questions asked\nLimited-batch drops | Small batches, distinctive pieces";
 	$raw     = get_theme_mod( 'psychart_bag_messages', $default );
+	if ( '' === trim( (string) $raw ) ) {
+		$raw = $default;
+	}
 	$lines   = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) $raw ) ) );
 	return array_values( $lines );
 }
@@ -51,6 +54,7 @@ function psychart_bag_inner_html() {
 			<p><?php esc_html_e( 'Your bag is empty', 'psychart' ); ?></p>
 			<button type="button" class="psy-link-underline" data-psy-close><?php esc_html_e( 'Continue Shopping', 'psychart' ); ?></button>
 		</div>
+		<div class="psy-bag__foot psy-bag__foot--empty"><?php echo psychart_bag_ticker_html(); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 		<?php
 		return ob_get_clean();
 	}

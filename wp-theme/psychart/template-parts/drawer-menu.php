@@ -5,7 +5,11 @@
 		<button type="button" class="psy-iconbtn" data-psy-close aria-label="<?php esc_attr_e( 'Close menu', 'psychart' ); ?>"><?php echo psychart_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 	</div>
 	<nav class="psy-drawer__body" aria-label="<?php esc_attr_e( 'Menu', 'psychart' ); ?>">
-		<?php psychart_render_links( 'primary', 'psy-menu-list' ); ?>
+		<ul class="psy-menu-list">
+			<?php foreach ( psychart_menu_items() as $label => $url ) : ?>
+				<li><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a></li>
+			<?php endforeach; ?>
+		</ul>
 		<button type="button" class="psy-menu-search" data-psy-open="search" aria-label="<?php esc_attr_e( 'Search', 'psychart' ); ?>"><?php echo psychart_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 	</nav>
 </aside>

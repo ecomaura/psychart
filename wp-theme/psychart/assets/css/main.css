@@ -643,3 +643,6 @@ body.admin-bar .psy-search{top:32px}
   .psy-footer__list a,.psy-footer__list .psy-link-btn{font-size:13px;color:var(--psy-text-2)}
 }
 .psy-stats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+
+.psy-bag__foot--empty{padding:0;border-top:0;margin-top:auto}
+.psy-bag__foot--empty .psy-ticker{margin:0}
