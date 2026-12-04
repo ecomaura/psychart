@@ -172,13 +172,13 @@ add_action( 'save_post_product', function ( $post_id ) {
 } );
 
 function psychart_pdp_default_delivery() {
-	return (string) get_theme_mod( 'psychart_pdp_delivery', __( 'Free delivery on orders over $100. Returns accepted within 30 days, unworn and with tags.', 'psychart' ) );
+	return (string) get_theme_mod( 'psychart_pdp_delivery', __( 'Free delivery on orders over $100. Returns accepted within 14 days, unworn and with tags.', 'psychart' ) );
 }
 
 add_action( 'customize_register', function ( WP_Customize_Manager $c ) {
 	$c->add_section( 'psychart_pdp', array( 'title' => __( 'Product page', 'psychart' ), 'priority' => 31 ) );
 	$c->add_setting( 'psychart_pdp_delivery', array(
-		'default'           => __( 'Free delivery on orders over $100. Returns accepted within 30 days, unworn and with tags.', 'psychart' ),
+		'default'           => __( 'Free delivery on orders over $100. Returns accepted within 14 days, unworn and with tags.', 'psychart' ),
 		'sanitize_callback' => 'sanitize_textarea_field',
 	) );
 	$c->add_control( 'psychart_pdp_delivery', array(

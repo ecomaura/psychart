@@ -3,9 +3,8 @@
 	<div class="psy-container">
 		<div class="psy-footer__brand">
 			<a class="psy-footer__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"><?php echo psychart_brandmark(); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
-			<a class="psy-wordmark psy-wordmark--footer" href="<?php echo esc_url( home_url( '/' ) ); ?>">PS<span class="psy-psi">&Psi;</span>CHART.CO <span class="psy-psi">&Psi;</span></a>
-			<p class="psy-footer__alter"><?php esc_html_e( 'Your alter ego.', 'psychart' ); ?></p>
-			<p><?php echo esc_html( get_theme_mod( 'psychart_footer_tagline', __( 'For the emotionally chaotic and creatively awake.', 'psychart' ) ) ); ?></p>
+			<a class="psy-footer__wordmark" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo psychart_wordmark_img( 'psy-wm--footer' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+			<p class="psy-footer__tagline"><?php echo esc_html( get_theme_mod( 'psychart_footer_tagline', __( 'For The Emotionally Chaotic & Creatively Awake', 'psychart' ) ) ); ?></p>
 		</div>
 
 		<div class="psy-footer__cols">

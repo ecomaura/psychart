@@ -22,7 +22,7 @@ the_post();
 		</div>
 
 		<ul class="psy-stats">
-			<?php foreach ( array( 1, 2, 3 ) as $i ) : ?>
+			<?php foreach ( array( 1, 3 ) as $i ) : ?>
 				<li>
 					<span class="psy-display psy-stats__v"><?php echo esc_html( psychart_about( "stat{$i}_value" ) ); ?></span>
 					<span class="psy-label"><?php echo esc_html( psychart_about( "stat{$i}_label" ) ); ?></span>

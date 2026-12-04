@@ -20,6 +20,26 @@ function psychart_cart_count() {
 }
 
 /** Inner HTML of the bag drawer body + footer (everything below the drawer header). */
+/** Rotating announcement messages for the bag (Customizer > Bag announcements, one per line). */
+function psychart_bag_messages() {
+	$default = "Enjoy free shipping above ₹1,499 | ₹60 extra on COD orders\n14-day returns | No questions asked\nLimited-batch drops | Small batches, distinctive pieces";
+	$raw     = get_theme_mod( 'psychart_bag_messages', $default );
+	$lines   = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) $raw ) ) );
+	return array_values( $lines );
+}
+
+function psychart_bag_ticker_html() {
+	$msgs = psychart_bag_messages();
+	if ( ! $msgs ) {
+		return '';
+	}
+	$out = '<div class="psy-ticker" data-psy-ticker role="region" aria-label="' . esc_attr__( 'Offers', 'psychart' ) . '"><span class="psy-ticker__icon">' . psychart_icon( 'truck' ) . '</span><span class="psy-ticker__sep" aria-hidden="true"></span><div class="psy-ticker__msgs">';
+	foreach ( $msgs as $i => $m ) {
+		$out .= '<p class="psy-ticker__msg' . ( 0 === $i ? ' is-active' : '' ) . '"' . ( 0 === $i ? '' : ' aria-hidden="true"' ) . '>' . esc_html( $m ) . '</p>';
+	}
+	return $out . '</div></div>';
+}
+
 function psychart_bag_inner_html() {
 	ob_start();
 	$cart = psychart_cart_ready() ? WC()->cart : null;
@@ -66,6 +86,7 @@ function psychart_bag_inner_html() {
 	echo '</ul>';
 	?>
 	<div class="psy-bag__foot">
+		<?php echo psychart_bag_ticker_html(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		<div class="psy-bag__subtotal"><span><?php esc_html_e( 'Subtotal', 'psychart' ); ?></span><span><?php echo $cart->get_cart_subtotal(); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></div>
 		<p class="psy-bag__note"><?php esc_html_e( 'Shipping and taxes calculated at checkout.', 'psychart' ); ?></p>
 		<a class="psy-btn psy-btn--solid psy-btn--block" href="<?php echo esc_url( wc_get_checkout_url() ); ?>"><?php esc_html_e( 'Checkout', 'psychart' ); ?></a>

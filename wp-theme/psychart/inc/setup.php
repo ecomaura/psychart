@@ -39,12 +39,11 @@ function psychart_default_links( $location ) {
 
 	$defaults = array(
 		'primary'        => array_merge(
-			array( __( 'Shop All', 'psychart' ) => $shop ),
-			function_exists( 'psychart_category_links' ) ? psychart_category_links() : array(),
 			array(
-				__( 'Sign In', 'psychart' ) => $acct,
-				__( 'Search', 'psychart' )  => 'search',
-			)
+				__( 'Shop All', 'psychart' )     => $shop,
+				__( 'New Arrivals', 'psychart' ) => add_query_arg( 'orderby', 'date', $shop ),
+			),
+			function_exists( 'psychart_category_links' ) ? psychart_category_links( 10 ) : array()
 		),
 		'footer_shop'    => array_merge(
 			array(
@@ -57,12 +56,12 @@ function psychart_default_links( $location ) {
 			__( 'Track Your Order', 'psychart' )      => function_exists( 'wc_get_account_endpoint_url' ) ? wc_get_account_endpoint_url( 'orders' ) : $acct,
 			__( 'Shipping & Delivery', 'psychart' )   => home_url( '/shipping-returns/' ),
 			__( 'Returns & Exchanges', 'psychart' )   => home_url( '/shipping-returns/#returns' ),
-			__( 'Size Guide', 'psychart' )            => function_exists( 'psychart_published_page_url' ) ? psychart_published_page_url( 'size-guide' ) : '',
-			__( 'FAQs', 'psychart' )                  => home_url( '/faq/' ),
-			__( 'Contact Us', 'psychart' )            => home_url( '/contact/' ),
+			__( 'Size & Fit Guide', 'psychart' )      => function_exists( 'psychart_published_page_url' ) ? psychart_published_page_url( 'size-guide' ) : '',
+			__( 'Query? (Email Us - connect@psychart.co)', 'psychart' ) => 'mailto:connect@psychart.co',
 		) ),
 		'footer_company' => array_filter( array(
 			__( 'About Us', 'psychart' )          => home_url( '/about/' ),
+			__( 'FAQs', 'psychart' )              => home_url( '/faq/' ),
 			__( 'Our Story', 'psychart' )         => home_url( '/about/#story' ),
 			__( 'Privacy Policy', 'psychart' )    => function_exists( 'get_privacy_policy_url' ) ? get_privacy_policy_url() : '',
 			__( 'Refund Policy', 'psychart' )     => function_exists( 'psychart_published_page_url' ) ? psychart_published_page_url( 'refund-policy' ) : '',
@@ -113,6 +112,8 @@ function psychart_icon( $name ) {
 		'minus'  => '<path d="M5 12h14"/>',
 		'sun'    => '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
 		'moon'   => '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/>',
+		'truck'  => '<path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/>',
+		'chevron' => '<path d="m9 5 7 7-7 7"/>',
 		'user'   => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.2c1.2-2.2 3.2-3.2 5.8-3.2s4.6 1 5.8 3.2"/>',
 		'star'   => '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L12 3.5Z"/>',
 		'home'   => '<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5M10 20v-5h4v5"/>',
@@ -145,4 +146,12 @@ function psychart_initials( $name ) {
 function psychart_rate_url() {
 	$u = get_theme_mod( 'psychart_rate_url', '' );
 	return $u ? $u : home_url( '/contact/' );
+}
+
+/** Wordmark logo <img> pair (black for light theme, white for dark theme; CSS shows the active one). */
+function psychart_wordmark_img( $class = '' ) {
+	$base = PSYCHART_URI . '/assets/img/brand/';
+	$alt  = esc_attr( get_bloginfo( 'name' ) . ' - ' . __( 'Your Alter Ego', 'psychart' ) );
+	return '<img class="psy-wm psy-wm--light ' . esc_attr( $class ) . '" src="' . esc_url( $base . 'wordmark-light.png' ) . '" width="900" height="163" alt="' . $alt . '" decoding="async">'
+		. '<img class="psy-wm psy-wm--dark ' . esc_attr( $class ) . '" src="' . esc_url( $base . 'wordmark-dark.png' ) . '" width="900" height="188" alt="" aria-hidden="true" decoding="async">';
 }

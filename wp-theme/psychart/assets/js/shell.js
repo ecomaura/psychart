@@ -125,6 +125,25 @@
     });
   }
 
+  /* ---------- bag announcement ticker ---------- */
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tickerPaused = false;
+  function stepTickers() {
+    if (tickerPaused || document.hidden) return;
+    $$('[data-psy-ticker]').forEach(function (t) {
+      var msgs = $$('.psy-ticker__msg', t);
+      if (msgs.length < 2 || !t.offsetParent) return;
+      var i = msgs.findIndex(function (m) { return m.classList.contains('is-active'); });
+      var cur = msgs[i < 0 ? 0 : i], next = msgs[(i + 1) % msgs.length];
+      cur.classList.remove('is-active'); cur.classList.add('is-leaving'); cur.setAttribute('aria-hidden', 'true');
+      next.classList.remove('is-leaving'); next.classList.add('is-active'); next.removeAttribute('aria-hidden');
+      setTimeout(function () { cur.classList.remove('is-leaving'); }, 500);
+    });
+  }
+  setInterval(stepTickers, reduceMotion ? 6000 : 3800);
+  document.addEventListener('mouseover', function (e) { if (e.target.closest && e.target.closest('[data-psy-ticker]')) tickerPaused = true; });
+  document.addEventListener('mouseout', function (e) { if (e.target.closest && e.target.closest('[data-psy-ticker]')) tickerPaused = false; });
+
   /* ---------- bag ---------- */
   var bagInner = $('.psy-bag-inner');
   function post(action, data) {

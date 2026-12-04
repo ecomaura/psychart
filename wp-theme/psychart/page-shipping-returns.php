@@ -17,8 +17,8 @@ the_post();
 					<p><?php esc_html_e( 'Orders are packed within a few business days. Delivery options and costs are shown at checkout, and you will get a tracking email once your parcel is on its way.', 'psychart' ); ?></p>
 				</section>
 				<section id="returns">
-					<h2 class="psy-display psy-about__h"><?php esc_html_e( '30-day returns', 'psychart' ); ?></h2>
-					<p><?php esc_html_e( 'You have 30 days from delivery to return an item. It must be unworn, unwashed and have its tags attached.', 'psychart' ); ?></p>
+					<h2 class="psy-display psy-about__h"><?php esc_html_e( '14-day returns', 'psychart' ); ?></h2>
+					<p><?php esc_html_e( 'You have 14 days from delivery to return an item. It must be unworn, unwashed and have its tags attached.', 'psychart' ); ?></p>
 				</section>
 				<section>
 					<h2 class="psy-display psy-about__h"><?php esc_html_e( 'How to return', 'psychart' ); ?></h2>

@@ -31,9 +31,7 @@ function psychart_about_defaults() {
 		'sust_text'    => __( "Small runs, considered fabrics and no seasonal dumping. We make what we can stand behind and keep it in circulation for as long as possible.", 'psychart' ),
 		'stat1_value'  => '100%',
 		'stat1_label'  => __( 'Original designs', 'psychart' ),
-		'stat2_value'  => '50+',
-		'stat2_label'  => __( 'Pieces released', 'psychart' ),
-		'stat3_value'  => __( '30-day', 'psychart' ),
+		'stat3_value'  => __( '14-day', 'psychart' ),
 		'stat3_label'  => __( 'Returns', 'psychart' ),
 	);
 }
@@ -56,8 +54,6 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp_customize 
 		'sust_text'   => array( __( 'Sustainability text', 'psychart' ), 'textarea' ),
 		'stat1_value' => array( __( 'Stat 1 value', 'psychart' ), 'text' ),
 		'stat1_label' => array( __( 'Stat 1 label', 'psychart' ), 'text' ),
-		'stat2_value' => array( __( 'Stat 2 value', 'psychart' ), 'text' ),
-		'stat2_label' => array( __( 'Stat 2 label', 'psychart' ), 'text' ),
 		'stat3_value' => array( __( 'Stat 3 value', 'psychart' ), 'text' ),
 		'stat3_label' => array( __( 'Stat 3 label', 'psychart' ), 'text' ),
 	);
@@ -89,7 +85,7 @@ function psychart_faq_items() {
 	$items = array(
 		array( __( 'How does sizing work?', 'psychart' ), __( 'Use “Find my size” on any product page. It takes your measurements, body shape and preferred fit and recommends a size. Every product also has its own size chart.', 'psychart' ) ),
 		array( __( 'When will my order ship?', 'psychart' ), __( 'Orders are packed within a few business days. You will get an email with tracking as soon as your parcel leaves us.', 'psychart' ) ),
-		array( __( 'Can I return or exchange something?', 'psychart' ), __( 'Yes. You have 30 days from delivery to return unworn items with their tags attached. See Shipping & Returns for the steps.', 'psychart' ) ),
+		array( __( 'Can I return or exchange something?', 'psychart' ), __( 'Yes. You have 14 days from delivery to return unworn items with their tags attached. See Shipping & Returns for the steps.', 'psychart' ) ),
 		array( __( 'How do I care for my pieces?', 'psychart' ), __( 'Care instructions are listed on each product page under Materials & care. In general: wash cold, inside out, and hang dry.', 'psychart' ) ),
 		array( __( 'I have a problem with my order.', 'psychart' ), __( 'Write to us through the Contact page with your order number and we will sort it out.', 'psychart' ) ),
 	);
@@ -218,7 +214,7 @@ function psychart_brand_content() {
 			'title' => __( 'No unnecessary drama.', 'psychart' ),
 			'text'  => __( 'Just shop, enjoy and wear your shit.', 'psychart' ),
 			'items' => array(
-				array( __( '7-day returns', 'psychart' ), __( 'No questions asked.', 'psychart' ) ),
+				array( __( '14-day returns', 'psychart' ), __( 'No questions asked.', 'psychart' ) ),
 				array( __( 'Secure payments', 'psychart' ), __( 'Your checkout is safe with us.', 'psychart' ) ),
 				array( __( 'Quality checked', 'psychart' ), __( 'Every order gets checked before dispatch.', 'psychart' ) ),
 				array( __( 'Limited-batch drops', 'psychart' ), __( 'Small batches, distinctive pieces.', 'psychart' ) ),

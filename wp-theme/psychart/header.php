@@ -20,8 +20,7 @@
 			if ( has_custom_logo() ) {
 				echo wp_get_attachment_image( get_theme_mod( 'custom_logo' ), 'full', false, array( 'class' => 'psy-wordmark__img' ) );
 			} else {
-				echo psychart_brandmark(); // phpcs:ignore WordPress.Security.EscapeOutput
-				echo '<span class="psy-wordmark__text">PSYCHART.CO</span>';
+				echo psychart_wordmark_img( 'psy-wm--header' ); // phpcs:ignore WordPress.Security.EscapeOutput
 			}
 			?>
 		</a>

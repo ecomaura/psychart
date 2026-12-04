@@ -6,5 +6,6 @@
 	</div>
 	<nav class="psy-drawer__body" aria-label="<?php esc_attr_e( 'Menu', 'psychart' ); ?>">
 		<?php psychart_render_links( 'primary', 'psy-menu-list' ); ?>
+		<button type="button" class="psy-menu-search" data-psy-open="search" aria-label="<?php esc_attr_e( 'Search', 'psychart' ); ?>"><?php echo psychart_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 	</nav>
 </aside>

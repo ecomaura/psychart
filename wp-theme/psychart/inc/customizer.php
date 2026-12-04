@@ -62,7 +62,7 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp_customize 
 	}
 
 	$wp_customize->add_setting( 'psychart_footer_tagline', array(
-		'default'           => __( 'For the emotionally chaotic and creatively awake.', 'psychart' ),
+		'default'           => __( 'For The Emotionally Chaotic & Creatively Awake', 'psychart' ),
 		'sanitize_callback' => 'sanitize_text_field',
 	) );
 	$wp_customize->add_control( 'psychart_footer_tagline', array(
@@ -80,5 +80,17 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp_customize 
 		'description' => __( 'e.g. your Google review or Trustpilot page. Empty = Contact page.', 'psychart' ),
 		'section'     => 'title_tagline',
 		'type'        => 'url',
+	) );
+
+	$wp_customize->add_section( 'psychart_bag', array( 'title' => __( 'Bag announcements', 'psychart' ), 'priority' => 32 ) );
+	$wp_customize->add_setting( 'psychart_bag_messages', array(
+		'default'           => "Enjoy free shipping above ₹1,499 | ₹60 extra on COD orders\n14-day returns | No questions asked\nLimited-batch drops | Small batches, distinctive pieces",
+		'sanitize_callback' => 'sanitize_textarea_field',
+	) );
+	$wp_customize->add_control( 'psychart_bag_messages', array(
+		'label'       => __( 'Rotating messages above the subtotal', 'psychart' ),
+		'description' => __( 'One message per line. Leave empty to hide the bar.', 'psychart' ),
+		'section'     => 'psychart_bag',
+		'type'        => 'textarea',
 	) );
 } );
