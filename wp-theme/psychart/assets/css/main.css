@@ -138,7 +138,7 @@ html[data-theme="dark"] .psy-wm--light{display:none}
 html[data-theme="dark"] .psy-wm--dark{display:block}
 .psy-wordmark{line-height:0}
 .psy-wm--header{width:clamp(104px,31vw,150px)}
-@media (max-width:479px){.psy-header__actions .psy-iconbtn{width:40px}}
+@media (max-width:479px){.psy-header__actions .psy-iconbtn{width:34px}.psy-header__bag .psy-bag-count{right:0}}
 @media (min-width:600px){.psy-wm--header{width:172px}}
 @media (min-width:900px){.psy-wm--header{width:210px}}
 
