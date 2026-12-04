@@ -36,11 +36,21 @@ function psychart_bag_ticker_html() {
 	if ( ! $msgs ) {
 		return '';
 	}
-	$out = '<div class="psy-ticker" data-psy-ticker role="region" aria-label="' . esc_attr__( 'Offers', 'psychart' ) . '"><span class="psy-ticker__icon">' . psychart_icon( 'truck' ) . '</span><span class="psy-ticker__sep" aria-hidden="true"></span><div class="psy-ticker__msgs">';
-	foreach ( $msgs as $i => $m ) {
-		$out .= '<p class="psy-ticker__msg' . ( 0 === $i ? ' is-active' : '' ) . '"' . ( 0 === $i ? '' : ' aria-hidden="true"' ) . '>' . esc_html( $m ) . '</p>';
+	// Repeat the list so one group is always wider than the drawer, then print the group twice for a seamless loop.
+	$chars = 0;
+	foreach ( $msgs as $m ) {
+		$chars += strlen( $m );
 	}
-	return $out . '</div></div>';
+	$list = $msgs;
+	while ( count( $list ) < 4 || array_sum( array_map( 'strlen', $list ) ) < 160 ) {
+		$list = array_merge( $list, $msgs );
+	}
+	$group = '';
+	foreach ( $list as $m ) {
+		$group .= '<span class="psy-ticker__item"><span class="psy-ticker__icon">' . psychart_icon( 'truck' ) . '</span><span class="psy-ticker__sep" aria-hidden="true"></span><span class="psy-ticker__txt">' . esc_html( $m ) . '</span></span>';
+	}
+	$secs = max( 18, (int) round( array_sum( array_map( 'strlen', $list ) ) * 0.2 ) );
+	return '<div class="psy-ticker" data-psy-ticker role="region" aria-label="' . esc_attr__( 'Offers', 'psychart' ) . '" style="--psy-marquee:' . $secs . 's"><div class="psy-ticker__track"><div class="psy-ticker__group">' . $group . '</div><div class="psy-ticker__group" aria-hidden="true">' . $group . '</div></div></div>';
 }
 
 function psychart_bag_inner_html() {
