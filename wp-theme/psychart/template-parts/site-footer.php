@@ -24,7 +24,6 @@
 
 		<div class="psy-footer__contact">
 			<a href="mailto:<?php echo esc_attr( psychart_support_email() ); ?>"><?php echo esc_html( psychart_support_email() ); ?></a>
-			<a href="https://www.instagram.com/psychart.co/" target="_blank" rel="noopener"><?php esc_html_e( 'Instagram: @psychart.co', 'psychart' ); ?></a>
 		</div>
 
 		<p class="psy-footer__legal">&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> PSYCHART.CO&trade; &middot; <?php esc_html_e( 'Your Alter Ego.', 'psychart' ); ?> <?php esc_html_e( 'All rights reserved.', 'psychart' ); ?></p>

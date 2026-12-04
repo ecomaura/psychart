@@ -7,7 +7,7 @@ the_post();
 $sent = isset( $_GET['sent'] ); // phpcs:ignore WordPress.Security.NonceVerification
 $err  = isset( $_GET['err'] ) ? sanitize_key( wp_unslash( $_GET['err'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 $errs = array(
-	'invalid' => __( 'Please fill in your name, a valid email and a message.', 'psychart' ),
+	'invalid' => __( 'Please fill in your name, a valid email, a phone number and a message.', 'psychart' ),
 	'wait'    => __( 'Please wait a minute before sending another message.', 'psychart' ),
 	'expired' => __( 'That form expired. Please try again.', 'psychart' ),
 	'mail'    => __( 'We could not send your message. Please try again later.', 'psychart' ),
@@ -49,6 +49,10 @@ $errs = array(
 					<p class="psy-field">
 						<label class="psy-label" for="c-email"><?php esc_html_e( 'Email', 'psychart' ); ?></label>
 						<input class="psy-input" type="email" id="c-email" name="email" required autocomplete="email">
+					</p>
+					<p class="psy-field">
+						<label class="psy-label" for="c-phone"><?php esc_html_e( 'Phone number', 'psychart' ); ?></label>
+						<input class="psy-input" type="tel" id="c-phone" name="phone" required inputmode="tel" minlength="7" maxlength="20" autocomplete="tel" placeholder="<?php esc_attr_e( '+91 98765 43210', 'psychart' ); ?>">
 					</p>
 					<p class="psy-field">
 						<label class="psy-label" for="c-msg"><?php esc_html_e( 'Message', 'psychart' ); ?></label>

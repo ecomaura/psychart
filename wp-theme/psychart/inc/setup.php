@@ -37,6 +37,16 @@ function psychart_default_links( $location ) {
 	$shop = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
 	$acct = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : home_url( '/my-account/' );
 
+	// Accessories links to the product category with that slug; falls back to the shop until it exists.
+	$accessories = $shop;
+	if ( taxonomy_exists( 'product_cat' ) ) {
+		$acc_term = get_term_by( 'slug', 'accessories', 'product_cat' );
+		if ( $acc_term && ! is_wp_error( $acc_term ) ) {
+			$acc_link = get_term_link( $acc_term );
+			$accessories = is_wp_error( $acc_link ) ? $shop : $acc_link;
+		}
+	}
+
 	$defaults = array(
 		'primary'        => array_merge(
 			array(
@@ -45,12 +55,10 @@ function psychart_default_links( $location ) {
 			),
 			function_exists( 'psychart_category_links' ) ? psychart_category_links( 10 ) : array()
 		),
-		'footer_shop'    => array_merge(
-			array(
-				__( 'All Products', 'psychart' ) => $shop,
-				__( 'New Arrivals', 'psychart' ) => add_query_arg( 'orderby', 'date', $shop ),
-			),
-			function_exists( 'psychart_category_links' ) ? psychart_category_links() : array( __( 'Collections', 'psychart' ) => $shop )
+		'footer_shop'    => array(
+			__( 'All Products', 'psychart' ) => $shop,
+			__( 'New Arrivals', 'psychart' ) => add_query_arg( 'orderby', 'date', $shop ),
+			__( 'Accessories', 'psychart' )  => $accessories,
 		),
 		'footer_help'    => array_filter( array(
 			__( 'Track Your Order', 'psychart' )      => function_exists( 'wc_get_account_endpoint_url' ) ? wc_get_account_endpoint_url( 'orders' ) : $acct,

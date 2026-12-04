@@ -49,7 +49,7 @@ function psychart_subscribe() {
 		do_action( 'psychart_subscribed', $email );
 	}
 
-	wp_send_json_success( array( 'message' => __( 'You are on the list.', 'psychart' ) ) );
+	wp_send_json_success( array( 'message' => __( 'You are signed up. Watch your inbox.', 'psychart' ) ) );
 }
 add_action( 'wp_ajax_psychart_subscribe', 'psychart_subscribe' );
 add_action( 'wp_ajax_nopriv_psychart_subscribe', 'psychart_subscribe' );

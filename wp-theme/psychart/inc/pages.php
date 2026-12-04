@@ -116,9 +116,14 @@ function psychart_contact_submit() {
 
 	$name    = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
 	$email   = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	$phone   = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';
 	$message = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
 
-	if ( '' === $name || ! is_email( $email ) || strlen( $message ) < 5 ) {
+	// Phone is required: digits, spaces, + - ( ) . only, and 7 to 15 digits.
+	$digits = preg_replace( '/\D+/', '', $phone );
+	$phone_ok = '' !== $phone && preg_match( '/^[0-9+\-\s().]+$/', $phone ) && strlen( $digits ) >= 7 && strlen( $digits ) <= 15;
+
+	if ( '' === $name || ! is_email( $email ) || ! $phone_ok || strlen( $message ) < 5 ) {
 		psychart_contact_redirect( array( 'err' => 'invalid' ) );
 	}
 
@@ -134,11 +139,11 @@ function psychart_contact_submit() {
 
 	/* translators: %s: sender name */
 	$subject = sprintf( __( '[%1$s] Message from %2$s', 'psychart' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), $name );
-	$body    = $message . "\n\n— " . $name . ' <' . $email . '>';
+	$body    = $message . "\n\n— " . $name . ' <' . $email . ">\nPhone: " . $phone;
 	$headers = array( 'Reply-To: ' . $name . ' <' . $email . '>' );
 
 	$ok = wp_mail( $to, $subject, $body, $headers );
-	do_action( 'psychart_contact_sent', $name, $email, $message, $ok );
+	do_action( 'psychart_contact_sent', $name, $email, $message, $ok, $phone );
 
 	psychart_contact_redirect( $ok ? array( 'sent' => 1 ) : array( 'err' => 'mail' ) );
 }
@@ -226,9 +231,9 @@ function psychart_brand_content() {
 	return apply_filters( 'psychart_brand_content', $c );
 }
 
-/** Support email shown in the About page and footer. */
+/** Contact email shown in the footer. */
 function psychart_support_email() {
-	return apply_filters( 'psychart_support_email', 'support@psychart.co' );
+	return apply_filters( 'psychart_support_email', 'connect@psychart.co' );
 }
 
 /**

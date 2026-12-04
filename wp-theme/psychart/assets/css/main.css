@@ -225,6 +225,7 @@ html[data-theme="dark"] .psy-wm--dark{display:block}
 .psy-news__copy{font-size:14px;color:var(--psy-text-2);max-width:44ch;margin-bottom:26px}
 .psy-news__form{display:grid;gap:10px}
 .psy-news__form .psy-btn{margin-top:8px}
+.psy-news__note{font-size:12px;color:var(--psy-mute);margin-top:2px}
 .psy-news__msg{min-height:20px;font-size:13px;color:var(--psy-mute)}
 .psy-news__msg.is-error{color:var(--psy-error)}
 @media (min-width:900px){.psy-news__card{padding:48px}}
