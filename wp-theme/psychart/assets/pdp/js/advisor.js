@@ -11,7 +11,6 @@
   function load() {
     try {
       const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (!s) return;
-      if (["men", "women"].includes(s.sex)) state.sex = s.sex;
       if (["cm", "ftin"].includes(s.hUnit)) state.hUnit = s.hUnit;
       if (["kg", "lb"].includes(s.wUnit)) state.wUnit = s.wUnit;
       if (["close", "as-cut", "relaxed"].includes(s.fit)) state.fit = s.fit;
@@ -53,11 +52,6 @@
           <div data-pane="1">
           <h3 class="adv__h" tabindex="-1">Let’s find your fit</h3>
           <p class="adv__sub">Two measurements, about ten seconds.</p>
-
-          <div class="seg" role="radiogroup" aria-label="Sizing type">
-            <button type="button" role="radio" data-sex="women">Womenswear</button>
-            <button type="button" role="radio" data-sex="men">Menswear</button>
-          </div>
 
           <div class="adv__body">
             <svg class="adv__fig" id="adv-fig" viewBox="0 0 60 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
@@ -139,7 +133,6 @@
   };
 
   function render() {
-    root.querySelectorAll("[data-sex]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.sex === state.sex)));
     ["height", "weight"].forEach((k) => {
       const m = root.querySelector(`[data-metric="${k}"]`), u = unitOf(k);
       const [min, max] = RANGE[k][u], input = m.querySelector("input");
@@ -172,7 +165,6 @@
       const t = e.target.closest("button,[data-close]");
       if (!t) return;
       if (t.hasAttribute("data-close")) return close();
-      if (t.dataset.sex) { state.sex = t.dataset.sex; return render(); }
       const m = t.closest("[data-metric]");
       if (t.dataset.unit && m) {
         const k = m.dataset.metric;
