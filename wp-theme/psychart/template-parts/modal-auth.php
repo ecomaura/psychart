@@ -44,7 +44,7 @@ $psy_lost = function_exists( 'wc_lostpassword_url' ) ? wc_lostpassword_url() : w
 		</form>
 
 		<div class="psy-modal__foot">
-			<a class="psy-modal__link" href="<?php echo esc_url( psychart_rate_url() ); ?>"><?php echo psychart_icon( 'star' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Rate Us', 'psychart' ); ?></span></a>
+			<a class="psy-modal__link" href="<?php echo esc_url( psychart_rate_url() ); ?>"><?php echo psychart_icon( 'star' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Rate Your Experience', 'psychart' ); ?></span></a>
 			<div class="psy-modal__link">
 				<?php echo psychart_icon( 'contrast' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<span id="psy-theme-label-modal"><?php esc_html_e( 'Dark Colour Theme', 'psychart' ); ?></span>

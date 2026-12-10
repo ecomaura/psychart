@@ -225,7 +225,7 @@ function psychart_brand_content() {
 				array( __( 'Limited-batch drops', 'psychart' ), __( 'Small batches, distinctive pieces.', 'psychart' ) ),
 				array( __( "We've got your back", 'psychart' ), __( "Need help? We're just an email away.", 'psychart' ) ),
 			),
-			'email' => 'support@psychart.co',
+			'email' => psychart_support_email(),
 		),
 	);
 	return apply_filters( 'psychart_brand_content', $c );

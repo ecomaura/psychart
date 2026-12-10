@@ -150,7 +150,7 @@ function psychart_initials( $name ) {
 	return function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $out ) : strtoupper( $out );
 }
 
-/** Where "Rate Us" goes: Customizer > Header > Rate Us link, else the Contact page. */
+/** Where "Rate Your Experience" goes: Customizer > Site Identity > Rate Your Experience link, else the Contact page. */
 function psychart_rate_url() {
 	$u = get_theme_mod( 'psychart_rate_url', '' );
 	return $u ? $u : home_url( '/contact/' );

@@ -91,6 +91,8 @@ while ( have_posts() ) :
 			</section>
 		</div>
 
+		<?php psychart_pdp_reviews( $product ); ?>
+
 		<?php do_action( 'woocommerce_after_single_product' ); ?>
 	</div>
 	<?php

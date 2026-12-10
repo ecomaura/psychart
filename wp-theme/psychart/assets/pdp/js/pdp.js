@@ -161,3 +161,20 @@
   renderSizes();
   syncPrice();
 })();
+
+/* Reviews: "Write a review" toggle and auto-submitting sort menu. */
+(function () {
+  const btn = document.querySelector("[data-rv-write]"), form = document.getElementById("rv-form");
+  if (btn && form) {
+    btn.addEventListener("click", () => {
+      const open = form.hidden;
+      form.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      if (open) { const f = form.querySelector("input, textarea"); if (f) f.focus({ preventScroll: false }); }
+    });
+    // Opened straight after a failed / pending submit (WordPress adds #comment or ?unapproved): keep the form handy.
+    if (/#respond|#comment$/.test(location.hash)) btn.click();
+  }
+  const sort = document.querySelector("[data-rv-sort]");
+  if (sort) sort.addEventListener("change", () => sort.form.submit());
+})();

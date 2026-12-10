@@ -26,9 +26,9 @@
     } catch (e) {}
   }
   load();
-  const FIT_HELP = { close: "Trimmer than the garment was cut for.", "as-cut": "The fit the garment was made for.", relaxed: "Roomier than the garment was cut for." };
+  const FIT_HELP = { close: "A trimmer, closer cut.", "as-cut": "The standard fit the garment was made for.", relaxed: "Roomier than the standard fit." };
   const SHAPE_HELP = { slim: "Narrower through the waist than your chest.", average: "Waist and chest in proportion.", fuller: "Fuller through the waist and hips." };
-  const FIT_NAME = { close: "a close fit", "as-cut": "the fit it was cut for", relaxed: "a relaxed fit" };
+  const FIT_NAME = { close: "a cut fit", "as-cut": "a regular fit", relaxed: "a relaxed fit" };
   let root, opener;
 
   const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
@@ -78,7 +78,7 @@
           <div data-pane="3" hidden>
             <h3 class="adv__h" tabindex="-1">How do you like it to fit?</h3>
             <p class="adv__sub">We’ll aim for this feel.</p>
-            ${opts("fit", "Fit", [["close", "Close"], ["as-cut", "As cut"], ["relaxed", "Relaxed"]])}
+            ${opts("fit", "Fit", [["close", "Cut"], ["as-cut", "Regular"], ["relaxed", "Relaxed"]])}
           </div>
 
           <div data-pane="4" hidden>
@@ -248,7 +248,7 @@
     const pick = pickedSize(), best = pick === result.size, r = result.bySize[pick];
     const ok = "Right for " + FIT_NAME[state.fit], wasOpen = !!root.querySelector(".chart[open]");
     const msg = best
-      ? `${pick} lines up best for ${FIT_NAME[state.fit]} through the body.${result.note ? " " + result.note : ""}`
+      ? `${pick} lines up best for ${FIT_NAME[state.fit]} through the body.${result.roundedUp ? ` Your chest estimate (${result.chestIn}\u2033) falls between two sizes, so we rounded up.` : ""}${result.note ? " " + result.note : ""}`
       : `${result.size} is our best match. Size ${pick} changes how it sits: see the gauges.`;
     const isAvail = (z) => (P.sizes.find((x) => x.label === z) || { available: true }).available;
     const k = chartUnit === "in" ? 1 : F.IN;

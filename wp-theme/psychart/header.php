@@ -55,7 +55,7 @@
 					</a>
 					<?php endif; ?>
 					<ul class="psy-acct__list">
-						<li><a class="psy-acct__item" href="<?php echo esc_url( psychart_rate_url() ); ?>"><?php echo psychart_icon( 'star' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Rate Us', 'psychart' ); ?></span></a></li>
+						<li><a class="psy-acct__item" href="<?php echo esc_url( psychart_rate_url() ); ?>"><?php echo psychart_icon( 'star' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Rate Your Experience', 'psychart' ); ?></span></a></li>
 						<li>
 							<div class="psy-acct__item psy-acct__item--row">
 								<?php echo psychart_icon( 'contrast' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>

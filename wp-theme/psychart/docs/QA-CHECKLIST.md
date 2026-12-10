@@ -8,6 +8,9 @@ Items below need a browser and a live store.
 - [ ] Menu drawer, search overlay (live results, empty state), bag drawer (empty state, add, +/-, remove, subtotal).
 - [ ] Shop: Filters drawer, each Sort option, category filter, empty state, pagination.
 - [ ] Product page: pick colour, pick size, Find my size advisor (3 steps), result selects the size, Add to bag opens the drawer.
+- [ ] Size advisor fit step shows Cut / Regular / Relaxed. A chest estimate between brackets (e.g. 38.5") recommends the next size up (M), never the lower one.
+- [ ] Reviews (needs WooCommerce > Settings > Products > Enable reviews): summary and bars, Write a review (rating, title, text), sort menu, pagination; a new review shows "awaiting approval" until approved.
+- [ ] Intro sound plays once per visit (after the first tap if the browser blocks autoplay) and not again on other pages.
 - [ ] Sold-out variation (Washed Black XL on the jacket) cannot be added.
 - [ ] Cart page (shortcode): change qty, Update bag, remove, discount code, Proceed to checkout.
 - [ ] Checkout: guest order, logged-in order, payment gateway, order-received page.
