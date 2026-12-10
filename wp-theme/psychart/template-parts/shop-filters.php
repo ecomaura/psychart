@@ -46,21 +46,6 @@ $shop    = psychart_shop_url();
 		<?php endforeach; ?>
 
 		<section class="psy-filter">
-			<h3 class="psy-label psy-label--strong"><?php esc_html_e( 'Price', 'psychart' ); ?></h3>
-			<form class="psy-price" method="get" action="<?php echo esc_url( psychart_archive_base() ); ?>">
-				<?php foreach ( $current as $k => $v ) : if ( in_array( $k, array( 'min_price', 'max_price' ), true ) ) { continue; } ?>
-					<input type="hidden" name="<?php echo esc_attr( $k ); ?>" value="<?php echo esc_attr( $v ); ?>">
-				<?php endforeach; ?>
-				<label class="screen-reader-text" for="psy-min"><?php esc_html_e( 'Minimum price', 'psychart' ); ?></label>
-				<input class="psy-input" id="psy-min" type="number" min="0" step="1" inputmode="numeric" name="min_price" placeholder="<?php esc_attr_e( 'Min', 'psychart' ); ?>" value="<?php echo esc_attr( $current['min_price'] ?? '' ); ?>">
-				<span aria-hidden="true">&ndash;</span>
-				<label class="screen-reader-text" for="psy-max"><?php esc_html_e( 'Maximum price', 'psychart' ); ?></label>
-				<input class="psy-input" id="psy-max" type="number" min="0" step="1" inputmode="numeric" name="max_price" placeholder="<?php esc_attr_e( 'Max', 'psychart' ); ?>" value="<?php echo esc_attr( $current['max_price'] ?? '' ); ?>">
-				<button type="submit" class="psy-btn psy-btn--ghost"><?php esc_html_e( 'Apply', 'psychart' ); ?></button>
-			</form>
-		</section>
-
-		<section class="psy-filter">
 			<h3 class="psy-label psy-label--strong"><?php esc_html_e( 'Availability', 'psychart' ); ?></h3>
 			<?php $in = isset( $current['instock'] ); ?>
 			<ul class="psy-chips">
