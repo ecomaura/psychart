@@ -63,6 +63,13 @@
 								<button type="button" class="psy-switch" role="switch" aria-checked="false" aria-labelledby="psy-theme-label" data-psy-theme-toggle><span class="psy-switch__knob"></span></button>
 							</div>
 						</li>
+						<li data-psy-music-row hidden>
+							<div class="psy-acct__item psy-acct__item--row">
+								<?php echo psychart_icon( 'music' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+								<span id="psy-music-label"><?php esc_html_e( 'Pause Music', 'psychart' ); ?></span>
+								<button type="button" class="psy-switch" role="switch" aria-checked="false" aria-labelledby="psy-music-label" data-psy-music-toggle><span class="psy-switch__knob"></span></button>
+							</div>
+						</li>
 						<li><a class="psy-acct__item" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo psychart_icon( 'home' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Home Page', 'psychart' ); ?></span></a></li>
 					</ul>
 				</div>

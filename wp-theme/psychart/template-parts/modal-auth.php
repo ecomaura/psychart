@@ -50,6 +50,11 @@ $psy_lost = function_exists( 'wc_lostpassword_url' ) ? wc_lostpassword_url() : w
 				<span id="psy-theme-label-modal"><?php esc_html_e( 'Dark Colour Theme', 'psychart' ); ?></span>
 				<button type="button" class="psy-switch" role="switch" aria-checked="false" aria-labelledby="psy-theme-label-modal" data-psy-theme-toggle><span class="psy-switch__knob"></span></button>
 			</div>
+			<div class="psy-modal__link" data-psy-music-row hidden>
+				<?php echo psychart_icon( 'music' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<span id="psy-music-label-modal"><?php esc_html_e( 'Pause Music', 'psychart' ); ?></span>
+				<button type="button" class="psy-switch" role="switch" aria-checked="false" aria-labelledby="psy-music-label-modal" data-psy-music-toggle><span class="psy-switch__knob"></span></button>
+			</div>
 		</div>
 	</div>
 </div>
