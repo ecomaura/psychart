@@ -13,6 +13,8 @@ $psy_lost = function_exists( 'wc_lostpassword_url' ) ? wc_lostpassword_url() : w
 			<button type="button" class="psy-tabs__tab" role="tab" id="psy-tab-signup" aria-selected="false" aria-controls="psy-pane-signup" tabindex="-1" data-psy-auth-tab="signup"><?php esc_html_e( 'Sign up', 'psychart' ); ?></button>
 		</div>
 
+		<?php psychart_google_button(); ?>
+
 		<form class="psy-modal__pane" id="psy-pane-signin" role="tabpanel" aria-labelledby="psy-tab-signin" data-psy-auth-form="login" novalidate>
 			<p class="psy-field">
 				<label class="psy-label" for="psy-login-user"><?php esc_html_e( 'Email or username', 'psychart' ); ?></label>

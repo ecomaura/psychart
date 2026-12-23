@@ -10,7 +10,8 @@ $can_register = 'yes' === get_option( 'woocommerce_enable_myaccount_registration
 $posted_user  = isset( $_POST['username'] ) ? esc_attr( wp_unslash( $_POST['username'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 $posted_email = isset( $_POST['email'] ) ? esc_attr( wp_unslash( $_POST['email'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 
-do_action( 'woocommerce_before_customer_login_form' ); ?>
+do_action( 'woocommerce_before_customer_login_form' );
+psychart_google_button(); ?>
 
 <div class="psy-auth <?php echo $can_register ? 'psy-auth--two' : ''; ?>">
 
