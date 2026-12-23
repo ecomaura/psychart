@@ -7,6 +7,7 @@ the_post();
 $sent = isset( $_GET['sent'] ); // phpcs:ignore WordPress.Security.NonceVerification
 $err  = isset( $_GET['err'] ) ? sanitize_key( wp_unslash( $_GET['err'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 $errs = array(
+	'files'   => __( 'Those files could not be uploaded. Please check the type, number and size.', 'psychart' ),
 	'invalid' => __( 'Please fill in your name, a valid email, a phone number and a message.', 'psychart' ),
 	'wait'    => __( 'Please wait a minute before sending another message.', 'psychart' ),
 	'expired' => __( 'That form expired. Please try again.', 'psychart' ),
@@ -37,7 +38,7 @@ $errs = array(
 					<p class="psy-notice psy-notice--err" role="alert"><?php echo esc_html( $errs[ $err ] ); ?></p>
 				<?php endif; ?>
 
-				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<form method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin-post.php?action=psychart_contact' ) ); ?>">
 					<input type="hidden" name="action" value="psychart_contact">
 					<?php wp_nonce_field( 'psychart_contact' ); ?>
 					<div class="psy-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -58,6 +59,7 @@ $errs = array(
 						<label class="psy-label" for="c-msg"><?php esc_html_e( 'Message', 'psychart' ); ?></label>
 						<textarea class="psy-input psy-textarea" id="c-msg" name="message" rows="6" required></textarea>
 					</p>
+					<?php echo psychart_media_field( 'contact', __( 'Add photos or video clips', 'psychart' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					<button type="submit" class="psy-btn psy-btn--solid psy-btn--block"><?php esc_html_e( 'Send message', 'psychart' ); ?> <?php echo psychart_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 				</form>
 			</div>

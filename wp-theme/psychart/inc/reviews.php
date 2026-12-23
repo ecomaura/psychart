@@ -143,6 +143,7 @@ function psychart_pdp_reviews( WC_Product $product ) {
 					<p class="rv__who"><span class="rv__avatar" aria-hidden="true"><?php echo esc_html( $init ); ?></span><span class="rv__name"><?php echo esc_html( $name ); ?></span></p>
 					<?php if ( '' !== $title ) : ?><h3 class="rv__h"><?php echo esc_html( $title ); ?></h3><?php endif; ?>
 					<p class="rv__text"><?php echo nl2br( esc_html( $c->comment_content ) ); ?></p>
+					<?php echo psychart_review_photos( $c->comment_ID ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				</li>
 			<?php endforeach; ?>
 		</ol>
@@ -199,8 +200,10 @@ function psychart_pdp_review_form( WC_Product $product ) {
 			$field  = '<fieldset class="rv__rate"><legend>' . esc_html__( 'Your rating', 'psychart' ) . ( $required ? ' <span aria-hidden="true">*</span>' : '' ) . '</legend><div class="rv__rate-in">' . $stars . '</div></fieldset>';
 			$field .= '<p class="rv__f"><label for="rv-title-in">' . esc_html__( 'Review title', 'psychart' ) . '</label><input type="text" id="rv-title-in" name="psychart_review_title" maxlength="80"></p>';
 			$field .= '<p class="rv__f"><label for="comment">' . esc_html__( 'Your review', 'psychart' ) . ' <span aria-hidden="true">*</span></label><textarea id="comment" name="comment" rows="5" maxlength="65525" required></textarea></p>';
+			$field .= psychart_media_field( 'review', __( 'Add photos of you in the garment', 'psychart' ) );
 
 			$commenter = wp_get_current_commenter();
+			ob_start();
 			comment_form(
 				array(
 					'title_reply'          => '',
@@ -223,6 +226,8 @@ function psychart_pdp_review_form( WC_Product $product ) {
 				),
 				$id
 			);
+			// comment_form() has no option for file uploads, so add the encoding to its form tag.
+			echo str_replace( '<form ', '<form enctype="multipart/form-data" ', ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput
 		}
 		?>
 	</div>

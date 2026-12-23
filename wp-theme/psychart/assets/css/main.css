@@ -666,3 +666,13 @@ body.admin-bar .psy-search{top:32px}
 .psy-modal__link span{flex:1}
 a.psy-modal__link:hover,a.psy-modal__link:focus-visible{background:var(--psy-card)}
 @media (prefers-reduced-motion:reduce){.psy-modal__backdrop,.psy-modal__card{transition:none}}
+
+/* Customer uploads (contact form and reviews) */
+.psy-files{margin:0 0 18px;display:grid;gap:8px;justify-items:start}
+.psy-files__btn{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px dashed currentColor;font-size:14px;font-weight:600;cursor:pointer}
+.psy-files__btn input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.psy-files__btn:focus-within{outline:2px solid currentColor;outline-offset:2px}
+.psy-files small{font-size:12px;opacity:.7}
+.psy-files ul{margin:0;padding:0;list-style:none;font-size:13px;overflow-wrap:anywhere}
+.psy-photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.psy-photos img{width:88px;height:88px;object-fit:cover;border-radius:6px}

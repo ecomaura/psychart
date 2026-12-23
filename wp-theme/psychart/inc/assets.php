@@ -11,6 +11,7 @@ add_action( 'wp_head', function () {
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'psychart-main', PSYCHART_URI . '/assets/css/main.css', array(), PSYCHART_VERSION );
 	wp_enqueue_script( 'psychart-shell', PSYCHART_URI . '/assets/js/shell.js', array(), PSYCHART_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	wp_enqueue_script( 'psychart-media', PSYCHART_URI . '/assets/js/media.js', array(), PSYCHART_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 
 	// Background music: loops, with a Pause Music switch (assets/js/intro.js). Return false from this filter to turn it off.
 	$intro = apply_filters( 'psychart_intro_audio', PSYCHART_URI . '/assets/audio/intro.mp3' );

@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'PSYCHART_VERSION', '1.8.0' );
+define( 'PSYCHART_VERSION', '1.9.0' );
 define( 'PSYCHART_DIR', get_template_directory() );
 define( 'PSYCHART_URI', get_template_directory_uri() );
 
@@ -20,6 +20,7 @@ require_once PSYCHART_DIR . '/inc/customizer.php';
 require_once PSYCHART_DIR . '/inc/shop.php';
 require_once PSYCHART_DIR . '/inc/product.php';
 require_once PSYCHART_DIR . '/inc/reviews.php';
+require_once PSYCHART_DIR . '/inc/media.php';
 require_once PSYCHART_DIR . '/inc/pages.php';
 require_once PSYCHART_DIR . '/inc/performance.php';
 require_once PSYCHART_DIR . '/inc/updater.php';

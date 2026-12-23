@@ -106,6 +106,10 @@ function psychart_contact_redirect( $args ) {
 }
 
 function psychart_contact_submit() {
+	// PHP empties the whole request when it is larger than the server allows.
+	if ( empty( $_POST ) && ! empty( $_SERVER['CONTENT_LENGTH'] ) ) { // phpcs:ignore WordPress.Security
+		psychart_contact_redirect( array( 'err' => 'files' ) );
+	}
 	$nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
 	if ( ! wp_verify_nonce( $nonce, 'psychart_contact' ) ) {
 		psychart_contact_redirect( array( 'err' => 'expired' ) );
@@ -127,6 +131,11 @@ function psychart_contact_submit() {
 		psychart_contact_redirect( array( 'err' => 'invalid' ) );
 	}
 
+	$files = psychart_media_files();
+	if ( $files && ! psychart_media_valid( $files, 'contact' ) ) {
+		psychart_contact_redirect( array( 'err' => 'files' ) );
+	}
+
 	$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 	$key = 'psy_contact_' . md5( $ip );
 	if ( get_transient( $key ) ) {
@@ -140,6 +149,17 @@ function psychart_contact_submit() {
 	/* translators: %s: sender name */
 	$subject = sprintf( __( '[%1$s] Message from %2$s', 'psychart' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), $name );
 	$body    = $message . "\n\n— " . $name . ' <' . $email . ">\nPhone: " . $phone;
+	$saved = psychart_media_save( $files, 'contact' );
+	if ( count( $saved ) !== count( $files ) ) {
+		foreach ( $saved as $s ) {
+			wp_delete_file( $s['file'] );
+		}
+		delete_transient( $key );
+		psychart_contact_redirect( array( 'err' => 'files' ) );
+	}
+	if ( $saved ) {
+		$body .= "\n\n" . __( 'Attached photos / videos:', 'psychart' ) . "\n" . implode( "\n", wp_list_pluck( $saved, 'url' ) );
+	}
 	$headers = array( 'Reply-To: ' . $name . ' <' . $email . '>' );
 
 	$ok = wp_mail( $to, $subject, $body, $headers );
