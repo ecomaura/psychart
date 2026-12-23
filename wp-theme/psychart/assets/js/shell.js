@@ -130,34 +130,18 @@
   var authEl = $('#psy-auth');
   if (authEl) {
     var authCard = $('.psy-modal__card', authEl);
-    var authTabs = $$('[data-psy-auth-tab]', authEl);
-    var authForms = $$('[data-psy-auth-form]', authEl);
     var authOpener = null;
     var authIsOpen = function () { return !authEl.hidden; };
 
-    var showTab = function (name, focus) {
-      authTabs.forEach(function (t) {
-        var on = t.getAttribute('data-psy-auth-tab') === name;
-        t.classList.toggle('is-active', on);
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        if (on && focus) t.focus();
-      });
-      authForms.forEach(function (f) {
-        f.hidden = f.getAttribute('data-psy-auth-form') !== (name === 'signup' ? 'register' : 'login');
-        var m = $('[data-psy-auth-msg]', f); if (m) { m.textContent = ''; m.classList.remove('is-error'); }
-      });
-    };
-    var openAuth = function (btn, tab) {
+    var openAuth = function (btn) {
       authOpener = btn || document.activeElement;
       if (current) close(true);
-      showTab(tab || 'signin');
       authEl.hidden = false;
       document.body.classList.add('psy-lock');
       if (btn) btn.setAttribute('aria-expanded', 'true');
       requestAnimationFrame(function () {
         authEl.classList.add('is-open');
-        var f = $('input', $('[data-psy-auth-form]:not([hidden])', authEl));
+        var f = $('.psy-google a', authEl) || $('.psy-modal__close', authEl);
         if (f) f.focus({ preventScroll: true });
       });
     };
@@ -174,17 +158,8 @@
 
     document.addEventListener('click', function (e) {
       var o = e.target.closest('[data-psy-auth-open]');
-      if (o) { e.preventDefault(); openAuth(o, o.getAttribute('data-psy-auth-open') === 'signup' ? 'signup' : 'signin'); return; }
+      if (o) { e.preventDefault(); openAuth(o); return; }
       if (e.target.closest('[data-psy-auth-close]')) { e.preventDefault(); closeAuth(); }
-    });
-    authTabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { showTab(t.getAttribute('data-psy-auth-tab')); });
-      t.addEventListener('keydown', function (e) {
-        var n = null;
-        if (e.key === 'ArrowRight') n = authTabs[(i + 1) % authTabs.length];
-        else if (e.key === 'ArrowLeft') n = authTabs[(i - 1 + authTabs.length) % authTabs.length];
-        if (n) { e.preventDefault(); showTab(n.getAttribute('data-psy-auth-tab'), true); }
-      });
     });
     document.addEventListener('keydown', function (e) {
       if (!authIsOpen()) return;
@@ -197,33 +172,6 @@
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     }, true);
-
-    authForms.forEach(function (form) {
-      var kind = form.getAttribute('data-psy-auth-form');
-      var out = $('[data-psy-auth-msg]', form);
-      var btn = $('button[type=submit]', form);
-      var label = btn.textContent;
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        out.className = 'psy-modal__msg'; out.textContent = '';
-        var d = new FormData(form), data = { action: kind === 'login' ? 'psychart_login' : 'psychart_register', nonce: C.nonce };
-        d.forEach(function (v, k) { data[k] = v; });
-        var fail = function (text) { out.classList.add('is-error'); out.textContent = text; btn.disabled = false; btn.textContent = label; };
-        if (kind === 'login' && (!data.username || !data.password)) { return fail('Enter your email and password.'); }
-        if (kind === 'register') {
-          if (!/^\S+@\S+\.\S+$/.test(data.email || '')) { return fail('Enter a valid email address.'); }
-          if ((data.password || '').length < 8) { return fail('Use a password with at least 8 characters.'); }
-        }
-        btn.disabled = true; btn.textContent = (C.i18n && C.i18n.working) || '…';
-        fetch(C.ajax, { method: 'POST', credentials: 'same-origin', body: new URLSearchParams(data) })
-          .then(function (r) { return r.json(); })
-          .then(function (res) {
-            if (res && res.success) { window.location.reload(); return; }
-            fail((res && res.data && res.data.message) || C.i18n.error);
-          })
-          .catch(function () { fail(C.i18n.error); });
-      });
-    });
   }
 
   /* ---------- bag ---------- */

@@ -14,7 +14,7 @@ Items below need a browser and a live store.
 - [ ] Sold-out variation (Washed Black XL on the jacket) cannot be added.
 - [ ] Cart page (shortcode): change qty, Update bag, remove, discount code, Proceed to checkout.
 - [ ] Checkout: guest order, logged-in order, payment gateway, order-received page.
-- [ ] My Account: sign in, register (if enabled), lost password, orders, addresses, details, log out.
+- [ ] My Account: Continue with Google (new and returning customer), no password or register forms, staff sign in at /wp-login.php, orders, addresses, details, log out.
 - [ ] About, FAQ (accordion), Shipping & Returns, Contact (send, error, honeypot), 404.
 
 ## Devices

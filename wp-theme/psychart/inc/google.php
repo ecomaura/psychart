@@ -24,11 +24,13 @@ function psychart_google_account_url() {
 	return function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : home_url( '/' );
 }
 
-/** The button. Prints nothing until both keys are set. */
+/** The button, or a short notice until both keys are set. */
 function psychart_google_button() {
-	if ( psychart_google_ready() ) {
-		echo '<p class="psy-google"><a class="psy-btn psy-btn--block" rel="nofollow" href="' . esc_url( admin_url( 'admin-post.php?action=psychart_google_start' ) ) . '">' . esc_html__( 'Continue with Google', 'psychart' ) . '</a><span>' . esc_html__( 'or use your email', 'psychart' ) . '</span></p>';
+	if ( ! psychart_google_ready() ) {
+		echo '<p class="psy-google">' . esc_html__( 'Sign-in is temporarily unavailable.', 'psychart' ) . '</p>';
+		return;
 	}
+	echo '<p class="psy-google"><a class="psy-btn psy-btn--solid psy-btn--block" rel="nofollow" href="' . esc_url( admin_url( 'admin-post.php?action=psychart_google_start' ) ) . '">' . esc_html__( 'Continue with Google', 'psychart' ) . '</a></p>';
 }
 
 function psychart_google_fail( $code ) {
@@ -123,16 +125,16 @@ function psychart_google_user( array $claims ) {
 	$user  = $found ? $found[0] : get_user_by( 'email', $email );
 
 	// Staff accounts always use their password (and any two-factor plugin).
-	if ( $user && ( user_can( $user, 'edit_posts' ) || user_can( $user, 'manage_woocommerce' ) || user_can( $user, 'manage_options' ) ) ) {
-		psychart_google_fail( 'password' );
+	if ( $user && psychart_is_staff( $user ) ) {
+		psychart_google_fail( 'staff' );
 	}
 
 	if ( $user && ! $found ) {
 		// Link by email only when Google itself runs the mailbox.
 		if ( '@gmail.com' !== strtolower( substr( $email, -10 ) ) && empty( $claims['hd'] ) ) {
-			psychart_google_fail( 'password' );
+			psychart_google_fail( 'link' );
 		}
-		// Sign up does not verify emails, so someone else may have set this password. Replace it and end old sessions.
+		// Older password sign ups were not verified, so someone else may have set this password. Replace it and end old sessions.
 		wp_set_password( wp_generate_password( 32 ), $user->ID );
 		WP_Session_Tokens::get_instance( $user->ID )->destroy_all();
 		update_user_meta( $user->ID, 'psychart_google_sub', $sub );
@@ -156,7 +158,8 @@ add_action( 'woocommerce_before_customer_login_form', function () {
 	$msg  = array(
 		'failed'    => __( 'Google sign-in did not work. Please try again.', 'psychart' ),
 		'cancelled' => __( 'Google sign-in was cancelled.', 'psychart' ),
-		'password'  => __( 'Please sign in to this account with your password.', 'psychart' ),
+		'staff'     => __( 'Staff accounts sign in from the WordPress admin login.', 'psychart' ),
+		'link'      => __( 'We could not connect this Google account to your existing account. Please contact us.', 'psychart' ),
 	);
 	$code = isset( $_GET['psy_google'] ) ? sanitize_key( wp_unslash( $_GET['psy_google'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	if ( isset( $msg[ $code ] ) ) {

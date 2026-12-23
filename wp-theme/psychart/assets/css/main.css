@@ -679,6 +679,7 @@ a.psy-modal__link:hover,a.psy-modal__link:focus-visible{background:var(--psy-car
 
 /* Continue with Google */
 .psy-google{display:grid;gap:12px;margin:16px 24px;text-align:center}
-.psy-google span{font-size:12px;color:var(--psy-mute)}
+.psy-modal__intro{margin:0;text-align:center;color:var(--psy-mute)}
+.psy-auth .psy-google{margin:0}
 .woocommerce-account .psy-google{max-width:420px;margin:0 auto 24px}
 .psy-modal .psy-google{margin:16px 24px}

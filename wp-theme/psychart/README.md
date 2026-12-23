@@ -58,7 +58,7 @@ Simple (non-variable) products also work: no colour/size pickers, just Add to ba
 - `page.php` wraps Cart, Checkout, My Account and any other page.
 - `woocommerce/cart/cart.php`, `cart/cart-empty.php`: bag-style cart (thumbnail, quantity, remove, discount code, totals, sticky on desktop). Cross-sells are removed.
 - Checkout, order-received and account dashboard/orders/addresses are styled with CSS only (no template overrides), so WooCommerce updates and payment gateways keep working.
-- `woocommerce/myaccount/form-login.php`: Sign in + Create account (the register panel shows only if registration is enabled in WooCommerce > Settings > Accounts & Privacy).
+- `woocommerce/myaccount/form-login.php`: Continue with Google only. Customers have no password sign-in or sign up; set the Google keys in Customize > Google sign-in before going live. Staff sign in at `/wp-login.php`.
 - Content pages are slug-based templates: `page-about.php` (about), `page-faq.php` (faq), `page-shipping-returns.php` (shipping-returns), `page-contact.php` (contact). They are created automatically on activation if missing, matching the footer links.
   - About text and the three stats: Customize > About page.
   - FAQ and Shipping & Returns: the bundled copy is placeholder text. Writing anything in the page editor replaces it. FAQ defaults can also be changed with the `psychart_faq_items` filter.
