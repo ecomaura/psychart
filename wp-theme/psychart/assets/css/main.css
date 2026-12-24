@@ -637,14 +637,12 @@ body.admin-bar .psy-search{top:32px}
   .psy-footer__logo .psy-brandmark{width:120px;height:120px}
   .psy-footer__list a,.psy-footer__list .psy-link-btn{font-size:13px;color:var(--psy-text-2)}
 }
-/* Black footer with bulleted links in both themes (v1.12.0) */
-.psy-footer{--psy-ink:#fff;--psy-line:#2c2c2c;--psy-mute:#9a9a9a;--psy-text-2:#fff;background:#000;color:#fff;border-top-color:#2c2c2c}
-.psy-footer .psy-brandmark--light,.psy-footer .psy-wm--light{display:none}
-.psy-footer .psy-brandmark--dark,.psy-footer .psy-wm--dark{display:block}
-.psy-footer .psy-label--strong{font-size:15px;letter-spacing:.02em}
-.psy-footer .psy-footer__list{display:block;margin-top:22px;padding-left:18px;list-style:disc}
+/* Bulleted footer links; the footer follows the light / dark theme (v1.12.1) */
+html[data-theme="dark"] .psy-footer{--psy-line:#2c2c2c;background:#000;border-top-color:#2c2c2c}
+.psy-footer .psy-label--strong{font-size:15px;letter-spacing:.02em;color:var(--psy-ink)}
+.psy-footer .psy-footer__list{display:block;margin-top:22px;padding-left:18px;list-style:disc;color:var(--psy-ink)}
 .psy-footer__list li{margin-bottom:14px}
-.psy-footer .psy-footer__list a,.psy-footer .psy-footer__list .psy-link-btn{font-size:15px;color:#fff}
+.psy-footer .psy-footer__list a,.psy-footer .psy-footer__list .psy-link-btn{font-size:15px;color:var(--psy-ink)}
 .psy-footer .psy-footer__list a:hover{text-decoration:underline}
 .psy-stats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
 
