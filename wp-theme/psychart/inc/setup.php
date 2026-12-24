@@ -65,7 +65,7 @@ function psychart_default_links( $location ) {
 			__( 'Shipping & Delivery', 'psychart' )  => home_url( '/shipping-returns/' ),
 			__( 'Returns & Exchanges', 'psychart' )  => home_url( '/shipping-returns/#returns' ),
 			__( 'FAQs', 'psychart' )                 => home_url( '/faq/' ),
-			__( 'Query? (Email Us)', 'psychart' )    => 'mailto:connect@psychart.co',
+			__( 'Query (connect@psychart.co)', 'psychart' )   => 'mailto:connect@psychart.co',
 			__( 'Terms & Conditions', 'psychart' )   => ( function_exists( 'psychart_published_page_url' ) ? psychart_published_page_url( 'terms-conditions' ) : '' ) ?: home_url( '/terms-conditions/' ),
 			__( 'Privacy Policy', 'psychart' )       => ( function_exists( 'get_privacy_policy_url' ) ? get_privacy_policy_url() : '' ) ?: home_url( '/privacy-policy/' ),
 		),
