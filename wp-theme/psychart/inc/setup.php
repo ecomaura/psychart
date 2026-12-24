@@ -60,22 +60,19 @@ function psychart_default_links( $location ) {
 			__( 'New Arrivals', 'psychart' ) => add_query_arg( 'orderby', 'date', $shop ),
 			__( 'Accessories', 'psychart' )  => $accessories,
 		),
-		'footer_help'    => array_filter( array(
-			__( 'Track Your Order', 'psychart' )      => function_exists( 'wc_get_account_endpoint_url' ) ? wc_get_account_endpoint_url( 'orders' ) : $acct,
-			__( 'Shipping & Delivery', 'psychart' )   => home_url( '/shipping-returns/' ),
-			__( 'Returns & Exchanges', 'psychart' )   => home_url( '/shipping-returns/#returns' ),
-			__( 'Size & Fit Guide', 'psychart' )      => function_exists( 'psychart_published_page_url' ) ? psychart_published_page_url( 'size-guide' ) : '',
-			__( 'Query? (Email Us - connect@psychart.co)', 'psychart' ) => 'mailto:connect@psychart.co',
-		) ),
-		'footer_company' => array_filter( array(
-			__( 'About Us', 'psychart' )          => home_url( '/about/' ),
-			__( 'FAQs', 'psychart' )              => home_url( '/faq/' ),
-			__( 'Our Story', 'psychart' )         => home_url( '/about/#story' ),
-			__( 'Privacy Policy', 'psychart' )    => function_exists( 'get_privacy_policy_url' ) ? get_privacy_policy_url() : '',
-			__( 'Refund Policy', 'psychart' )     => function_exists( 'psychart_published_page_url' ) ? psychart_published_page_url( 'refund-policy' ) : '',
-			__( 'Shipping Policy', 'psychart' )   => function_exists( 'psychart_published_page_url' ) ? psychart_published_page_url( 'shipping-policy' ) : '',
-			__( 'Terms & Conditions', 'psychart' ) => function_exists( 'psychart_published_page_url' ) ? psychart_published_page_url( 'terms-conditions' ) : '',
-		) ),
+		'footer_help'    => array(
+			__( 'Track Your Order', 'psychart' )     => function_exists( 'wc_get_account_endpoint_url' ) ? wc_get_account_endpoint_url( 'orders' ) : $acct,
+			__( 'Shipping & Delivery', 'psychart' )  => home_url( '/shipping-returns/' ),
+			__( 'Returns & Exchanges', 'psychart' )  => home_url( '/shipping-returns/#returns' ),
+			__( 'FAQs', 'psychart' )                 => home_url( '/faq/' ),
+			__( 'Query? (Email Us)', 'psychart' )    => 'mailto:connect@psychart.co',
+			__( 'Terms & Conditions', 'psychart' )   => ( function_exists( 'psychart_published_page_url' ) ? psychart_published_page_url( 'terms-conditions' ) : '' ) ?: home_url( '/terms-conditions/' ),
+			__( 'Privacy Policy', 'psychart' )       => ( function_exists( 'get_privacy_policy_url' ) ? get_privacy_policy_url() : '' ) ?: home_url( '/privacy-policy/' ),
+		),
+		'footer_company' => array(
+			__( 'About Us', 'psychart' )  => home_url( '/about/' ),
+			__( 'Our Story', 'psychart' ) => home_url( '/about/#story' ),
+		),
 	);
 	return isset( $defaults[ $location ] ) ? $defaults[ $location ] : array();
 }
