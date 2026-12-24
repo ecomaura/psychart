@@ -27,7 +27,7 @@ function psychart_media_field( $context, $label ) {
 		}
 	}
 	/* translators: 1: number of files, 2: size per file, 3: total size */
-	$hint = sprintf( __( 'Up to %1$d files, %2$s each, %3$s in total.', 'psychart' ), $r['max'], size_format( $r['size'] ), size_format( $r['total'] ) );
+	$hint = sprintf( __( 'Up to %1$d files, %2$s in total.', 'psychart' ), $r['max'], size_format( $r['total'] ) );
 	return '<div class="psy-files" data-psy-files data-max="' . (int) $r['max'] . '" data-size="' . (int) $r['size'] . '" data-total="' . (int) $r['total'] . '">'
 		. '<label class="psy-files__btn"><input type="file" name="psy_media[]" multiple accept="' . esc_attr( implode( ',', $accept ) ) . '"><span>+ ' . esc_html( $label ) . '</span></label>'
 		. '<small>' . esc_html( $hint ) . '</small><ul aria-live="polite"></ul></div>';
